@@ -4,3 +4,5 @@ __pycache__/
 .superpowers/
 ~$*.docx
 ~$*.pptx
+node_modules/
+07-dashboard/dist/

@@ -7,8 +7,10 @@ Tugas dikerjakan **fase per fase** sesuai panduan. Tidak ada pembagian tetap sia
 Hasil akhir yang dikumpulkan:
 
 1. Notebook `03-notebook/Kelompok6_Heart_Disease_Prediction.ipynb` yang bisa Run All tanpa error.
-2. Laporan Teknis & Bisnis (PDF).
-3. Slide presentasi (PPTX/PDF).
+2. Laporan Teknis & Bisnis (PDF): `06-laporan/Laporan_Heart_Disease.pdf`.
+3. Slide presentasi (PPTX/PDF): `06-laporan/Slide_Heart_Disease.pptx`.
+
+Tambahan: dashboard interaktif React di `07-dashboard` (lihat [07-dashboard/README.md](07-dashboard/README.md)).
 
 ## Status Fase
 
@@ -20,7 +22,7 @@ Tabel ini diperbarui setiap kali sebuah fase selesai di-merge ke `main`.
 | 2 | Data Preparation | Selesai |
 | 3 | Modeling (SVM, KNN, Logistic Regression) | Selesai |
 | 4 | Model Evaluation & Improvement | Selesai |
-| 5 | Clinical Insight, Laporan, dan Slide | Belum dikerjakan |
+| 5 | Clinical Insight, Laporan, dan Slide | Selesai |
 
 ## Struktur Folder
 
@@ -31,7 +33,10 @@ Tabel ini diperbarui setiap kali sebuah fase selesai di-merge ke `main`.
 03-notebook/           Kelompok6_Heart_Disease_Prediction.ipynb (notebook utama)
 04-materi-referensi/   materi kuliah pendukung
 05-output/figures/     grafik hasil notebook, nama file: fase-N-<nama>.png
+05-output/dashboard-data.json  data untuk dashboard React (dibuat notebook bagian 5.11)
 06-laporan/drafts/     draf tulisan laporan dan isi slide per fase: fase-N.md
+06-laporan/            Laporan_Heart_Disease.docx/.pdf dan Slide_Heart_Disease.pptx/.pdf (deliverable akhir)
+07-dashboard/          dashboard interaktif React + Vite (npm install, lalu npm run dev)
 docs/superpowers/      dokumen desain dan rencana kerja
 requirements.txt       daftar library Python beserta versinya
 ```
@@ -80,6 +85,10 @@ cd 03-notebook
 ```
 
 Kalau perintah ini selesai tanpa error, notebook aman di-commit. Kalau ada cell `assert` yang gagal, perintahnya berhenti dan menunjukkan cell yang bermasalah.
+
+### 4. Dashboard React (opsional)
+
+Butuh Node.js 20 atau lebih baru. Dari folder `07-dashboard`, jalankan `npm install` sekali, lalu `npm run dev`. Dashboard membaca `05-output/dashboard-data.json`, jadi jalankan ulang notebook dulu kalau ada perubahan model. Detailnya ada di `07-dashboard/README.md`.
 
 ### Masalah yang sering muncul
 
@@ -226,6 +235,19 @@ Catatan: sejak scikit-learn 1.9, `SVC(probability=True)` memunculkan peringatan 
 | `ringkasan_cm`, `tabel_perbandingan` | Jumlah TP/FN/TN/FP dan tabel perbandingan CV + data uji |
 | `MODEL_TERPILIH`, `model_terpilih` | `"Logistic Regression"` (`C=0.1`) dan objek pipeline-nya |
 
+### Variabel dari Fase 5 yang bisa langsung dipakai
+
+| Nama | Isi |
+|---|---|
+| `koefisien`, `importance` | Koefisien Logistic Regression (22 fitur) dan permutation importance ketiga model (13 fitur asli) |
+| `BATAS_SKRINING` | `0.30`, batas probabilitas skrining yang dipilih dari probabilitas out-of-fold data latih |
+| `zona_risiko(prob)` | Mengubah probabilitas menjadi zona Risiko rendah / sedang / tinggi |
+| `skrining_pasien(df_pasien)` | Simulasi skrining: probabilitas, zona, tindak lanjut, dan 3 faktor pemberat utama per pasien |
+
+### Laporan dan slide
+
+`Laporan_Heart_Disease.docx` dan `Slide_Heart_Disease.pptx` dibuat sekali dari draf `fase-N.md`. Revisi berikutnya (misalnya mengisi nama anggota, NIM, dan program studi di cover) dilakukan **langsung di file DOCX/PPTX**, lalu ekspor ulang ke PDF dari Word/PowerPoint. Daftar isi di Word diperbarui lewat klik kanan, lalu **Update Field**. Kalau angka di notebook berubah, perbarui juga laporan, slide, dan draf yang terkait.
+
 ## Checklist per Fase
 
 Checklist ini merangkum panduan dosen dan keputusan kelompok. Kalau ada yang berbeda, PDF panduan tetap menjadi acuan utama.
@@ -263,13 +285,14 @@ Checklist ini merangkum panduan dosen dan keputusan kelompok. Kalau ada yang ber
 - [x] Tabel perbandingan ketiga model dan tabel parameter terbaik
 - [x] Draf laporan: Hasil & Pembahasan
 
-### Fase 5: Clinical Insight dan Finalisasi
+### Fase 5: Clinical Insight dan Finalisasi (selesai)
 
-- [ ] Faktor risiko utama dari koefisien Logistic Regression dan Permutation Importance untuk SVM/KNN, beserta interpretasi medisnya
-- [ ] Minimal 3 rekomendasi klinis untuk rumah sakit
-- [ ] Grafik ringkasan bergaya dashboard dan simulasi skrining beberapa pasien contoh
-- [ ] Pastikan Run All bersih di notebook final `Kelompok6_Heart_Disease_Prediction.ipynb`
-- [ ] Susun laporan (DOCX lalu PDF) dan slide (PPTX lalu PDF) dari semua file `06-laporan/drafts/fase-N.md`
+- [x] Faktor risiko utama dari koefisien Logistic Regression dan Permutation Importance untuk SVM/KNN, beserta interpretasi medisnya
+- [x] Minimal 3 rekomendasi klinis untuk rumah sakit
+- [x] Grafik ringkasan bergaya dashboard dan simulasi skrining beberapa pasien contoh
+- [x] Dashboard interaktif React (`07-dashboard`) yang membaca data ekspor notebook
+- [x] Pastikan Run All bersih di notebook final `Kelompok6_Heart_Disease_Prediction.ipynb`
+- [x] Susun laporan (DOCX lalu PDF) dan slide (PPTX lalu PDF) dari semua file `06-laporan/drafts/fase-N.md`
 
 ## Aturan Draf Laporan
 
