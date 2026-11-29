@@ -7,8 +7,10 @@ Tugas dikerjakan **fase per fase** sesuai panduan. Tidak ada pembagian tetap sia
 Hasil akhir yang dikumpulkan:
 
 1. Notebook `03-notebook/Kelompok6_Heart_Disease_Prediction.ipynb` yang bisa Run All tanpa error.
-2. Laporan Teknis & Bisnis (PDF).
-3. Slide presentasi (PPTX/PDF).
+2. Laporan Teknis & Bisnis (PDF): `06-laporan/Laporan_Heart_Disease.pdf`.
+3. Slide presentasi (PPTX/PDF): `06-laporan/Slide_Heart_Disease.pptx`.
+
+Tambahan: dashboard interaktif React di `07-dashboard` (lihat [07-dashboard/README.md](07-dashboard/README.md)).
 
 ## Status Fase
 
@@ -31,8 +33,10 @@ Tabel ini diperbarui setiap kali sebuah fase selesai di-merge ke `main`.
 03-notebook/           Kelompok6_Heart_Disease_Prediction.ipynb (notebook utama)
 04-materi-referensi/   materi kuliah pendukung
 05-output/figures/     grafik hasil notebook, nama file: fase-N-<nama>.png
+05-output/dashboard-data.json  data untuk dashboard React (dibuat notebook bagian 5.11)
 06-laporan/drafts/     draf tulisan laporan dan isi slide per fase: fase-N.md
 06-laporan/            Laporan_Heart_Disease.docx/.pdf dan Slide_Heart_Disease.pptx/.pdf (deliverable akhir)
+07-dashboard/          dashboard interaktif React + Vite (npm install, lalu npm run dev)
 docs/superpowers/      dokumen desain dan rencana kerja
 requirements.txt       daftar library Python beserta versinya
 ```
@@ -81,6 +85,10 @@ cd 03-notebook
 ```
 
 Kalau perintah ini selesai tanpa error, notebook aman di-commit. Kalau ada cell `assert` yang gagal, perintahnya berhenti dan menunjukkan cell yang bermasalah.
+
+### 4. Dashboard React (opsional)
+
+Butuh Node.js 20 atau lebih baru. Dari folder `07-dashboard`, jalankan `npm install` sekali, lalu `npm run dev`. Dashboard membaca `05-output/dashboard-data.json`, jadi jalankan ulang notebook dulu kalau ada perubahan model. Detailnya ada di `07-dashboard/README.md`.
 
 ### Masalah yang sering muncul
 
@@ -282,6 +290,7 @@ Checklist ini merangkum panduan dosen dan keputusan kelompok. Kalau ada yang ber
 - [x] Faktor risiko utama dari koefisien Logistic Regression dan Permutation Importance untuk SVM/KNN, beserta interpretasi medisnya
 - [x] Minimal 3 rekomendasi klinis untuk rumah sakit
 - [x] Grafik ringkasan bergaya dashboard dan simulasi skrining beberapa pasien contoh
+- [x] Dashboard interaktif React (`07-dashboard`) yang membaca data ekspor notebook
 - [x] Pastikan Run All bersih di notebook final `Kelompok6_Heart_Disease_Prediction.ipynb`
 - [x] Susun laporan (DOCX lalu PDF) dan slide (PPTX lalu PDF) dari semua file `06-laporan/drafts/fase-N.md`
 
