@@ -10,9 +10,12 @@
     "cek": "node scripts/cek-model.mjs"
   },
   "dependencies": {
+    "@fontsource/poppins": "^5.3.0",
+    "d3-array": "^3.2.5",
+    "d3-scale": "^4.0.3",
+    "d3-shape": "^3.2.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "recharts": "^3.11.2"
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.3.0",

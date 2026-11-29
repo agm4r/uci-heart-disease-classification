@@ -1,90 +1,54 @@
-import { useEffect, useRef, useState } from "react";
-import BatasSkrining from "./components/BatasSkrining.jsx";
-import FaktorRisiko from "./components/FaktorRisiko.jsx";
-import { Pilihan } from "./components/Kartu.jsx";
-import KurvaRoc from "./components/KurvaRoc.jsx";
-import PerbandinganModel from "./components/PerbandinganModel.jsx";
-import Ringkasan from "./components/Ringkasan.jsx";
-import Simulator, { CONTOH } from "./components/Simulator.jsx";
-import TandaRisiko from "./components/TandaRisiko.jsx";
-import ZonaPasien from "./components/ZonaPasien.jsx";
+import { useMemo, useState } from "react";
+import BagianBatas from "./components/BagianBatas.jsx";
+import BagianFaktor from "./components/BagianFaktor.jsx";
+import BagianModel from "./components/BagianModel.jsx";
+import BagianSimulator from "./components/BagianSimulator.jsx";
+import BagianTanda from "./components/BagianTanda.jsx";
+import Monitor from "./components/Monitor.jsx";
+import NavAtas from "./components/NavAtas.jsx";
 import data, { MODEL_TERPILIH } from "./data.js";
-import { angka } from "./lib/format.js";
-import { PALET, TemaContext } from "./lib/tema.js";
-
-function useModeSistem() {
-  const query = "(prefers-color-scheme: dark)";
-  const [gelap, setGelap] = useState(() => window.matchMedia(query).matches);
-  useEffect(() => {
-    const mq = window.matchMedia(query);
-    const ubah = (e) => setGelap(e.matches);
-    mq.addEventListener("change", ubah);
-    return () => mq.removeEventListener("change", ubah);
-  }, []);
-  return gelap;
-}
+import { useModeTampilan } from "./lib/hooks.js";
+import { CONTOH } from "./lib/klinis.js";
+import { skrining } from "./lib/model.js";
 
 export default function App() {
-  const sistemGelap = useModeSistem();
-  const [mode, setMode] = useState(() => {
-    const dariUrl = new URLSearchParams(window.location.search).get("tema");
-    return ["terang", "gelap"].includes(dariUrl) ? dariUrl : "sistem";
-  });
-  const gelap = mode === "gelap" || (mode === "sistem" && sistemGelap);
-  const tema = gelap ? PALET.gelap : PALET.terang;
-  const [pasien, setPasien] = useState(CONTOH["Pasien A"]);
-  const simulatorRef = useRef(null);
-
-  const bukaDiSimulator = (dataPasien) => {
-    setPasien(dataPasien);
-    simulatorRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
+  const [mode, setMode] = useModeTampilan();
+  const [pasien, setPasien] = useState({ label: "Pasien A", data: CONTOH["Pasien A"].data, keterangan: CONTOH["Pasien A"].keterangan });
+  const [batas, setBatas] = useState(data.batas_skrining);
+  const hasil = useMemo(() => skrining(pasien.data), [pasien.data]);
+  const pilihPasienUji = (p) => setPasien({ label: `Pasien uji #${p.id}`, data: p.data, id: p.id, diagnosis: p.diagnosis });
 
   return (
-    <TemaContext.Provider value={tema}>
-      <div className="aplikasi" data-tema={gelap ? "gelap" : "terang"}>
-        <header className="kepala">
+    <>
+      <NavAtas pasien={pasien} hasil={hasil} mode={mode} setMode={setMode} />
+      <Monitor pasien={pasien} hasil={hasil} onPilih={setPasien} />
+      <main className="isi">
+        <BagianModel />
+        <BagianBatas batas={batas} setBatas={setBatas} pasienId={pasien.id} onPilih={pilihPasienUji} />
+        <BagianSimulator pasien={pasien} setPasien={setPasien} hasil={hasil} />
+        <BagianFaktor />
+        <BagianTanda />
+        <footer className="penutup">
           <div>
-            <p className="kicker">Kelompok 6 · Studi Kasus 4 · Machine Learning</p>
-            <h1>Dashboard Skrining Awal Penyakit Jantung</h1>
-            <p className="sub">
-              Model terpilih: <b>{MODEL_TERPILIH.nama}</b> (<code>{MODEL_TERPILIH.parameter}</code>) · batas skrining{" "}
-              <b>{angka(data.batas_skrining)}</b> · {data.ringkasan.jumlah_pasien} pasien ({data.ringkasan.jumlah_latih} latih,{" "}
-              {data.ringkasan.jumlah_uji} uji)
-            </p>
+            <p className="label-kecil">Keterbatasan</p>
+            <ul>
+              <li>Dashboard ini adalah alat bantu skrining. Keputusan tetap di tangan dokter, karena 2 pasien sakit di data uji masih tidak terdeteksi.</li>
+              <li>Data berasal dari 302 pasien Cleveland Clinic (1988) yang sudah dirujuk untuk angiografi, sehingga model perlu diuji ulang dengan data rumah sakit sendiri.</li>
+              <li>Fitur ca dan thal membutuhkan fluoroskopi dan tes thalium, yang belum tentu tersedia pada pemeriksaan awal.</li>
+              <li>Hubungan antara fitur dan diagnosis bersifat asosiasi, bukan sebab-akibat.</li>
+            </ul>
           </div>
-          <Pilihan
-            label="Mode tampilan"
-            nilai={mode}
-            onChange={setMode}
-            opsi={[{ nilai: "sistem", label: "Sistem" }, { nilai: "terang", label: "Terang" }, { nilai: "gelap", label: "Gelap" }]}
-          />
-        </header>
-
-        <main>
-          <Ringkasan />
-          <div className="grid">
-            <PerbandinganModel />
-            <KurvaRoc />
-            <BatasSkrining />
-            <ZonaPasien onBukaSimulator={bukaDiSimulator} />
-            <div ref={simulatorRef} className="lebar">
-              <Simulator nilai={pasien} setNilai={setPasien} />
-            </div>
-            <FaktorRisiko />
-            <TandaRisiko />
-            <section className="kartu keterbatasan">
-              <h2>Cara membaca dan keterbatasan</h2>
-              <ul>
-                <li>Model ini alat bantu skrining, bukan pengganti diagnosis dokter.</li>
-                <li>Data berasal dari 302 pasien Cleveland Clinic (1988) yang sudah dirujuk, sehingga perlu divalidasi dengan data rumah sakit sendiri.</li>
-                <li>Fitur ca dan thal membutuhkan fluoroskopi dan tes thalium, yang tidak selalu tersedia di pemeriksaan awal.</li>
-                <li>Semua angka dibaca dari <code>05-output/dashboard-data.json</code>, hasil notebook bagian 5.11.</li>
-              </ul>
-            </section>
+          <div>
+            <p className="label-kecil">Sumber data</p>
+            <ul>
+              <li>Semua angka dibaca dari <code>05-output/dashboard-data.json</code>, yang dibuat oleh notebook bagian 5.11.</li>
+              <li>Model: {MODEL_TERPILIH.nama} <code>{MODEL_TERPILIH.parameter}</code>, dilatih pada {data.ringkasan.jumlah_latih} pasien.</li>
+              <li>Interval kepercayaan odds ratio dihitung dengan bootstrap {data.bootstrap_n} kali pada data latih.</li>
+              <li>Kelompok 6 · Machine Learning · Studi Kasus 4.</li>
+            </ul>
           </div>
-        </main>
-      </div>
-    </TemaContext.Provider>
+        </footer>
+      </main>
+    </>
   );
 }
