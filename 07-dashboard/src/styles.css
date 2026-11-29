@@ -1,6 +1,5 @@
-/* Konsep: lembar rekam jantung. Mode terang = kertas EKG (grid merah muda, tinta biru tua),
-   mode gelap = monitor ruang rawat (jejak hijau di layar gelap). Hero = strip EKG pasien terpilih,
-   lalu "bab": catatan klinis menempel di kiri, visual di kanan. */
+/* Konsep: lembar rekam jantung yang sederhana. Mode terang seperti kertas EKG, mode gelap seperti monitor.
+   Atas: ringkasan + EKG pasien terpilih. Lalu bagian-bagian dengan penjelasan di kiri dan grafik di kanan. */
 :root {
   --latar: #EEF1F5;
   --permukaan: #FFFFFF;
@@ -232,7 +231,7 @@ svg .titik-kurva.presisi { stroke: var(--tinta-3); }
 /* ---------- bab model */
 .deret-model { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .kartu-model { margin: 0; padding: 14px; border: 1px solid var(--garis-halus); border-radius: 10px; background: var(--permukaan); display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.kartu-model.sistem { border-color: var(--lr); box-shadow: inset 0 0 0 1px var(--lr); background: color-mix(in srgb, var(--lr) 5%, var(--permukaan)); }
+.kartu-model.utama { border-color: var(--lr); box-shadow: inset 0 0 0 1px var(--lr); background: color-mix(in srgb, var(--lr) 5%, var(--permukaan)); }
 .kartu-model figcaption { display: flex; flex-wrap: wrap; align-items: center; row-gap: 2px; }
 .kartu-model-nama { font-family: var(--f-display); font-weight: 700; font-size: 15.5px; }
 .kartu-model-ket { flex-basis: 100%; min-height: 2.9em; font-family: var(--f-data); font-size: 12px; color: var(--tinta-3); overflow-wrap: anywhere; }
@@ -320,17 +319,18 @@ svg .garis-sekarang { stroke: var(--tinta); stroke-width: 1.2; stroke-dasharray:
 
 /* ---------- simulator */
 .simulator { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; align-items: start; }
-.lembar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
-.lembar fieldset:nth-child(4) { grid-row: span 2; }
+.lembar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; align-content: start; background: var(--permukaan); border: 1px solid var(--garis-halus); border-radius: 10px; padding: 18px 20px; }
 .lembar fieldset { margin: 0; border: 1px solid var(--garis-halus); border-radius: 10px; background: var(--permukaan); padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .lembar legend { padding: 0 6px; margin-left: -6px; font-family: var(--f-data); font-size: 12.5px; color: var(--aksen); }
 .isian { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .isian-label { font-size: 14px; font-weight: 600; }
 .isian-rujukan { font-size: 12.5px; color: var(--tinta-3); }
 .segmen { display: flex; flex-wrap: wrap; gap: 6px; }
-.segmen button { border: 1px solid var(--garis); background: var(--permukaan-2); border-radius: 6px; padding: 5px 11px; font-size: 13.5px; cursor: pointer; color: var(--tinta-2); }
+.segmen button { position: relative; border: 1px solid var(--garis); background: var(--permukaan-2); border-radius: 7px; padding: 5px 11px; font-size: 13px; cursor: pointer; color: var(--tinta-2); transition: color 0.2s, border-color 0.2s; }
 .segmen button:hover { border-color: var(--tinta-3); color: var(--tinta); }
-.segmen button[aria-checked="true"] { background: var(--tinta); border-color: var(--tinta); color: var(--latar); font-weight: 600; }
+.segmen button[aria-checked="true"] { border-color: var(--tinta); color: var(--latar); font-weight: 600; }
+.segmen-latar { position: absolute; inset: -1px; border-radius: 7px; background: var(--tinta); }
+.segmen-teks { position: relative; }
 .geser { display: grid; grid-template-columns: minmax(0, 1fr) 92px; align-items: center; gap: 12px; }
 .geser input { width: 100%; accent-color: var(--aksen); }
 .geser-nilai { font-family: var(--f-display); font-weight: 650; font-size: 22px; text-align: right; font-variant-numeric: tabular-nums; }
@@ -416,5 +416,37 @@ svg .titik-model.model-svm { fill: var(--svm); } svg .titik-model.model-knn { fi
   .deret-model, .penutup { grid-template-columns: 1fr; }
   .tumpukan-wafel { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .hasil-atas, .lembar { grid-template-columns: 1fr; }
-  .lembar fieldset:nth-child(4) { grid-row: auto; }
+}
+
+/* ---------- tambahan versi sederhana */
+.monitor-identitas { display: flex; flex-direction: column; min-width: 0; }
+.kontribusi { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.kontribusi li { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 48px; align-items: center; gap: 10px; font-size: 13px; }
+.kontribusi-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kontribusi-batang { height: 10px; border-radius: 5px; background: var(--permukaan-2); overflow: hidden; }
+.kontribusi-isi { display: block; height: 100%; border-radius: 5px; }
+.kontribusi-isi.naik { background: var(--sakit); }
+.kontribusi-isi.turun { background: var(--sehat); }
+.kontribusi-nilai { text-align: right; font-variant-numeric: tabular-nums; color: var(--tinta-2); }
+.titik-pasien { transition: fill 0.25s ease, stroke 0.25s ease; }
+.slider-batas { width: 100%; accent-color: var(--aksen); margin: 0; }
+.angka-batas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.penutup { font-size: 14px; }
+.penutup p { margin: 0; }
+.bab-catatan .tombol-teks { align-self: flex-start; }
+.hasil > div > .label-kecil { margin-bottom: 2px; }
+@media (max-width: 640px) {
+  .angka-batas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- perbaikan tata letak versi sederhana */
+.statistik-mini { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 6px; }
+.simulator { grid-template-columns: 1fr; }
+.hasil { position: static; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 16px 28px; align-items: center; }
+.hasil > .catatan-kecil { grid-column: 1 / -1; }
+.lembar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 900px) {
+  .hasil { grid-template-columns: 1fr; }
+  .lembar { grid-template-columns: 1fr; }
 }

@@ -1,29 +1,38 @@
-// Satu bagian dashboard: penjelasan di kiri (menempel saat digulir), grafik di kanan
-export default function Bab({ id, eyebrow, judul, children, catatan, lebar = false, tumpuk = false }) {
+import { motion } from "motion/react";
+
+// Satu bagian dashboard: penjelasan di kiri, grafik di kanan. Muncul halus saat digulir ke layar.
+export default function Bab({ id, label, judul, children, catatan }) {
   return (
-    <section className={`bab ${lebar ? "bab-lebar" : ""} ${tumpuk ? "bab-tumpuk" : ""}`} id={id} aria-labelledby={`${id}-judul`}>
-      <div className="bab-catatan">
-        <p className="label-kecil">{eyebrow}</p>
+    <section className="bab" id={id} aria-labelledby={`${id}-judul`}>
+      <motion.div className="bab-catatan" initial={{ opacity: 0.4, y: 14 }} whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.45 }}>
+        <p className="label-kecil">{label}</p>
         <h2 id={`${id}-judul`}>{judul}</h2>
         {catatan}
-      </div>
-      <div className="bab-visual">{children}</div>
+      </motion.div>
+      <motion.div className="bab-visual" initial={{ opacity: 0.4, y: 22 }} whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.5, delay: 0.06 }}>
+        {children}
+      </motion.div>
     </section>
   );
 }
 
-// Tooltip yang mengikuti posisi kursor di dalam wadah ber-position relative
+// Tooltip yang mengikuti posisi titik di dalam wadah ber-position relative
 export function Tooltip({ posisi, children }) {
   if (!posisi) return null;
   const kiri = posisi.x > posisi.lebar - 240;
   return (
-    <div
+    <motion.div
       className="tooltip"
+      initial={{ opacity: 0, y: 4 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.12 }}
       style={{ left: kiri ? undefined : posisi.x + 14, right: kiri ? posisi.lebar - posisi.x + 14 : undefined, top: posisi.y + 14 }}
       role="status"
     >
       {children}
-    </div>
+    </motion.div>
   );
 }
 

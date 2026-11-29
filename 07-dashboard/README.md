@@ -1,6 +1,6 @@
 # Dashboard Skrining Penyakit Jantung (React)
 
-Dashboard interaktif untuk hasil notebook `03-notebook/Kelompok6_Heart_Disease_Prediction.ipynb`, dibuat dengan React, Vite, dan D3 (untuk skala dan bentuk grafik). Semua grafik digambar langsung dengan SVG dan canvas.
+Dashboard interaktif untuk hasil notebook `03-notebook/Kelompok6_Heart_Disease_Prediction.ipynb`, dibuat dengan React, Vite, D3 (untuk skala dan bentuk grafik), dan Motion (untuk animasi). Semua grafik digambar langsung dengan SVG dan canvas.
 
 Dashboard tidak melatih model sendiri. Semua angka dibaca dari `05-output/dashboard-data.json`, yang dibuat oleh notebook bagian 5.11. Kalau notebook berubah, jalankan ulang notebook dulu, lalu muat ulang dashboard.
 
@@ -8,16 +8,20 @@ Dashboard tidak melatih model sendiri. Semua angka dibaca dari `05-output/dashbo
 
 | Bagian | Isi |
 |---|---|
-| Ringkasan dan pasien yang ditampilkan | Hasil skrining pada data uji, ilustrasi EKG saat puncak uji latih (dibentuk dari `thalach`, `oldpeak`, dan `slope` pasien), serta nilai HR maksimum, depresi ST, tekanan darah, kolesterol, dan probabilitas sakit |
-| Perbandingan tiga model | Icon array 61 pasien data uji untuk SVM, KNN, Logistic Regression (batas 0,5), dan Logistic Regression dengan batas 0,30. Ada juga ROC curve dengan titik kerja setiap model dan tabel cross-validation sebelum dan sesudah tuning |
-| Batas rujukan | Sebaran probabilitas 61 pasien data uji dengan garis batas yang bisa digeser, diagram alur pasien, dan kurva recall serta presisi out-of-fold data latih yang dipakai untuk memilih batas 0,30 |
-| Simulasi skrining pasien | Formulir pemeriksaan, dial probabilitas, dan grafik kontribusi setiap pemeriksaan terhadap skor pasien |
-| Faktor risiko | Forest plot odds ratio Logistic Regression dengan interval kepercayaan 95% (bootstrap 300 kali), dan permutation importance ketiga model |
-| Kombinasi tanda risiko | Proporsi pasien sakit menurut jumlah tanda risiko, satu titik per pasien |
+| Ringkasan | Hasil skrining pada data uji dan panel pasien yang dipilih, berisi ilustrasi EKG (dari `thalach`, `oldpeak`, dan `slope`), HR maksimum, depresi ST, tekanan darah, kolesterol, dan probabilitas sakit |
+| Perbandingan tiga model | Icon array 61 pasien data uji untuk SVM, KNN, Logistic Regression (batas 0,5), dan Logistic Regression dengan batas 0,30 |
+| Batas rujukan | Sebaran probabilitas 61 pasien data uji dengan garis batas yang bisa digeser, beserta recall, presisi, jumlah pasien terlewat, dan persentase rujukan |
+| Simulasi skrining pasien | Formulir pemeriksaan, dial probabilitas, dan enam fitur dengan pengaruh terbesar pada skor pasien |
+| Faktor risiko | Odds ratio Logistic Regression dengan interval kepercayaan 95% (bootstrap 300 kali) |
+| Tanda risiko | Proporsi pasien sakit menurut jumlah tanda risiko, satu titik per pasien |
 
-Klik titik pasien di bagian Batas rujukan untuk menampilkan pasien itu di bagian atas dan di simulator.
+Klik titik pasien di bagian Batas rujukan untuk membuka pasien itu di simulator.
 
 Simulator menghitung probabilitas di browser memakai parameter pipeline Logistic Regression yang diekspor notebook (scaler, imputasi modus, One-Hot Encoding, koefisien, dan intercept). Perintah `npm run cek` memastikan hasilnya sama dengan notebook untuk seluruh pasien data uji.
+
+## Animasi
+
+Animasi memakai [Motion](https://motion.dev) (`motion/react`): angka bergulir saat nilainya berubah, titik pasien muncul berurutan, garis batas dan jarum dial bergerak dengan efek pegas, dan interval pada odds ratio terbuka saat grafiknya terlihat. Semua animasi otomatis mati kalau pengguna menyalakan pengaturan *reduce motion* di sistem operasinya (`MotionConfig reducedMotion="user"`).
 
 ## Menjalankan
 

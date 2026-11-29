@@ -1,5 +1,6 @@
 import { angka } from "../lib/format.js";
 import { KODE_ZONA } from "../lib/model.js";
+import Angka from "./Angka.jsx";
 import { Pilihan } from "./Bab.jsx";
 
 const TAUTAN = [
@@ -7,7 +8,6 @@ const TAUTAN = [
   ["#batas", "Batas rujukan"],
   ["#simulator", "Simulator"],
   ["#faktor", "Faktor risiko"],
-  ["#tanda", "Tanda risiko"],
 ];
 
 export default function NavAtas({ pasien, hasil, mode, setMode }) {
@@ -25,7 +25,7 @@ export default function NavAtas({ pasien, hasil, mode, setMode }) {
         </ul>
         <a className={`nav-pasien zona-${KODE_ZONA[hasil.zona]}`} href="#simulator" title="Pasien yang sedang ditampilkan">
           <span className="nav-pasien-nama">{pasien.label}</span>
-          <span className="nav-pasien-prob">{angka(hasil.probabilitas)}</span>
+          <span className="nav-pasien-prob"><Angka nilai={hasil.probabilitas} format={(v) => angka(v)} durasi={0.4} /></span>
         </a>
         <Pilihan label="Mode tampilan" nilai={mode} onChange={setMode}
           opsi={[{ nilai: "sistem", label: "Sistem" }, { nilai: "terang", label: "Terang" }, { nilai: "gelap", label: "Gelap" }]} />
