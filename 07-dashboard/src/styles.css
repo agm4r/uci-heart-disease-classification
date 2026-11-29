@@ -451,16 +451,15 @@ svg .titik-model.model-svm { fill: var(--svm); } svg .titik-model.model-knn { fi
   .lembar { grid-template-columns: 1fr; }
 }
 
-/* ---------- glassmorphism: latar gradasi lembut + permukaan kaca buram.
+/* ---------- glassmorphism: permukaan kaca buram di atas latar kertas EKG.
    Strip EKG tetap hampir tidak tembus pandang supaya grid dan jejaknya tetap tajam. */
 :root {
   --kaca: rgba(255, 255, 255, 0.58);
   --kaca-kuat: rgba(255, 255, 255, 0.78);
   --kaca-garis: rgba(255, 255, 255, 0.75);
   --kaca-bayangan: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 10px 30px -12px rgba(30, 40, 80, 0.22);
-  --gumpal-1: rgba(214, 72, 86, 0.32);
-  --gumpal-2: rgba(52, 126, 200, 0.28);
-  --gumpal-3: rgba(122, 91, 166, 0.24);
+  --latar-grid-minor: rgba(214, 86, 94, 0.07);
+  --latar-grid-mayor: rgba(214, 86, 94, 0.16);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -468,9 +467,8 @@ svg .titik-model.model-svm { fill: var(--svm); } svg .titik-model.model-knn { fi
     --kaca-kuat: rgba(16, 26, 35, 0.74);
     --kaca-garis: rgba(255, 255, 255, 0.08);
     --kaca-bayangan: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 12px 32px -14px rgba(0, 0, 0, 0.7);
-    --gumpal-1: rgba(224, 102, 107, 0.22);
-    --gumpal-2: rgba(79, 159, 214, 0.2);
-    --gumpal-3: rgba(156, 128, 200, 0.18);
+    --latar-grid-minor: rgba(90, 210, 170, 0.035);
+    --latar-grid-mayor: rgba(90, 210, 170, 0.085);
   }
 }
 :root[data-theme="dark"] {
@@ -478,21 +476,24 @@ svg .titik-model.model-svm { fill: var(--svm); } svg .titik-model.model-knn { fi
   --kaca-kuat: rgba(16, 26, 35, 0.74);
   --kaca-garis: rgba(255, 255, 255, 0.08);
   --kaca-bayangan: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 12px 32px -14px rgba(0, 0, 0, 0.7);
-  --gumpal-1: rgba(224, 102, 107, 0.22);
-  --gumpal-2: rgba(79, 159, 214, 0.2);
-  --gumpal-3: rgba(156, 128, 200, 0.18);
+  --latar-grid-minor: rgba(90, 210, 170, 0.035);
+  --latar-grid-mayor: rgba(90, 210, 170, 0.085);
 }
 
-.latar-kaca { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--latar); }
-.latar-kaca span { position: absolute; border-radius: 50%; filter: blur(70px); animation: melayang 26s ease-in-out infinite alternate; }
-.latar-kaca span:nth-child(1) { width: 46vw; height: 46vw; left: -10vw; top: -12vw; background: var(--gumpal-1); }
-.latar-kaca span:nth-child(2) { width: 40vw; height: 40vw; right: -12vw; top: 18vh; background: var(--gumpal-2); animation-delay: -8s; }
-.latar-kaca span:nth-child(3) { width: 38vw; height: 38vw; left: 28vw; bottom: -16vw; background: var(--gumpal-3); animation-delay: -16s; }
-@keyframes melayang {
-  from { transform: translate(0, 0) scale(1); }
-  to { transform: translate(4vw, 3vh) scale(1.08); }
+/* Latar halaman = kertas EKG: garis tiap 1 mm dan tiap 5 mm (1 mm = 4 px). Panel kaca mengaburkan grid di belakangnya. */
+.latar-kaca {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--latar);
+  background-image:
+    linear-gradient(to right, var(--latar-grid-mayor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--latar-grid-mayor) 1px, transparent 1px),
+    linear-gradient(to right, var(--latar-grid-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--latar-grid-minor) 1px, transparent 1px);
+  background-size: 20px 20px, 20px 20px, 4px 4px, 4px 4px;
 }
-@media (prefers-reduced-motion: reduce) { .latar-kaca span { animation: none; } }
 
 body { background: var(--latar); }
 .nav, .monitor, .kartu-model, .kawanan, .panel, .lembar, .hasil, .pilihan {

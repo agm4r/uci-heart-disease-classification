@@ -25,7 +25,7 @@ export default function App() {
   return (
     // reducedMotion="user": semua animasi Motion berhenti bila pengguna memilih gerak dikurangi di sistemnya
     <MotionConfig reducedMotion="user">
-      <div className="latar-kaca" aria-hidden="true"><span /><span /><span /></div>
+      <div className="latar-kaca" aria-hidden="true" />
       <NavAtas pasien={pasien} hasil={hasil} mode={mode} setMode={setMode} />
       <Monitor pasien={pasien} hasil={hasil} onPilih={setPasien} />
       <main className="isi">
