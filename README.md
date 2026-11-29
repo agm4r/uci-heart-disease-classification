@@ -19,7 +19,7 @@ Tabel ini diperbarui setiap kali sebuah fase selesai di-merge ke `main`.
 | 1 | Clinical & Data Understanding | Selesai |
 | 2 | Data Preparation | Selesai |
 | 3 | Modeling (SVM, KNN, Logistic Regression) | Selesai |
-| 4 | Model Evaluation & Improvement | Belum dikerjakan |
+| 4 | Model Evaluation & Improvement | Selesai |
 | 5 | Clinical Insight, Laporan, dan Slide | Belum dikerjakan |
 
 ## Struktur Folder
@@ -216,6 +216,16 @@ docs(fase-2): tambah draf bab metodologi preprocessing
 
 Catatan: sejak scikit-learn 1.9, `SVC(probability=True)` memunculkan peringatan *deprecated*. Peringatan khusus itu disembunyikan di bagian 3.2. Jangan upgrade scikit-learn ke 1.11 atau lebih baru tanpa mengganti SVM ke `CalibratedClassifierCV`.
 
+### Variabel dari Fase 4 yang bisa langsung dipakai
+
+| Nama | Isi |
+|---|---|
+| `grid_search` | Dictionary `GridSearchCV` ketiga model yang sudah di-fit |
+| `model_final` | Dictionary model terbaik ketiga algoritma (`best_estimator_`, sudah dilatih dengan seluruh data latih) |
+| `prediksi_uji`, `probabilitas_uji`, `auc_uji` | Prediksi kelas, probabilitas sakit, dan AUC ketiga model pada data uji |
+| `ringkasan_cm`, `tabel_perbandingan` | Jumlah TP/FN/TN/FP dan tabel perbandingan CV + data uji |
+| `MODEL_TERPILIH`, `model_terpilih` | `"Logistic Regression"` (`C=0.1`) dan objek pipeline-nya |
+
 ## Checklist per Fase
 
 Checklist ini merangkum panduan dosen dan keputusan kelompok. Kalau ada yang berbeda, PDF panduan tetap menjadi acuan utama.
@@ -245,13 +255,13 @@ Checklist ini merangkum panduan dosen dan keputusan kelompok. Kalau ada yang ber
 - [x] Latih model baseline dengan parameter default, lalu evaluasi dengan `StratifiedKFold(n_splits=5, shuffle=True, random_state=RANDOM_STATE)` di data latih
 - [x] Draf laporan: penjelasan ketiga algoritma
 
-### Fase 4: Model Evaluation & Improvement
+### Fase 4: Model Evaluation & Improvement (selesai)
 
-- [ ] GridSearchCV: SVM (`C`, `kernel`, `gamma`), KNN (`n_neighbors`, `weights`), Logistic Regression (`C`)
-- [ ] Scoring utama `recall`. Cek juga precision. Kalau model terbaik ternyata menebak hampir semua pasien sebagai sakit (precision anjlok), ganti ke `f1` dan jelaskan alasannya di Markdown.
-- [ ] Evaluasi di data uji: confusion matrix beserta implikasi klinisnya, classification report (fokus Recall kelas 1), ROC curve gabungan ketiga model dengan AUC
-- [ ] Tabel perbandingan ketiga model dan tabel parameter terbaik
-- [ ] Draf laporan: Hasil & Pembahasan
+- [x] GridSearchCV: SVM (`C`, `kernel`, `gamma`), KNN (`n_neighbors`, `weights`), Logistic Regression (`C`)
+- [x] Scoring utama `recall`. Cek juga precision. Kalau model terbaik ternyata menebak hampir semua pasien sebagai sakit (precision anjlok), ganti ke `f1` dan jelaskan alasannya di Markdown.
+- [x] Evaluasi di data uji: confusion matrix beserta implikasi klinisnya, classification report (fokus Recall kelas 1), ROC curve gabungan ketiga model dengan AUC
+- [x] Tabel perbandingan ketiga model dan tabel parameter terbaik
+- [x] Draf laporan: Hasil & Pembahasan
 
 ### Fase 5: Clinical Insight dan Finalisasi
 
