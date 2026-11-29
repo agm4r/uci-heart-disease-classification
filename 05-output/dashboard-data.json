@@ -271,135 +271,180 @@
    "fitur": "ca",
    "arti": "Jumlah pembuluh menyempit (ca)",
    "koefisien": 0.6925,
-   "odds_ratio": 1.9988
+   "odds_ratio": 1.9988,
+   "ci_bawah": 0.4597,
+   "ci_atas": 0.9205
   },
   {
    "fitur": "thal_3.0",
    "arti": "Thalium: reversible defect",
    "koefisien": 0.5481,
-   "odds_ratio": 1.7299
+   "odds_ratio": 1.7299,
+   "ci_bawah": 0.3504,
+   "ci_atas": 0.7592
   },
   {
    "fitur": "cp_0.0",
    "arti": "Nyeri dada: asymptomatic",
    "koefisien": 0.548,
-   "odds_ratio": 1.7299
+   "odds_ratio": 1.7299,
+   "ci_bawah": 0.3544,
+   "ci_atas": 0.7535
   },
   {
    "fitur": "sex",
    "arti": "Laki-laki (sex)",
    "koefisien": 0.4807,
-   "odds_ratio": 1.6172
+   "odds_ratio": 1.6172,
+   "ci_bawah": 0.2468,
+   "ci_atas": 0.7284
   },
   {
    "fitur": "exang",
    "arti": "Angina saat olahraga (exang)",
    "koefisien": 0.4443,
-   "odds_ratio": 1.5593
+   "odds_ratio": 1.5593,
+   "ci_bawah": 0.2068,
+   "ci_atas": 0.695
   },
   {
    "fitur": "oldpeak",
    "arti": "Depresi ST (oldpeak)",
    "koefisien": 0.3712,
-   "odds_ratio": 1.4494
+   "odds_ratio": 1.4494,
+   "ci_bawah": 0.1158,
+   "ci_atas": 0.6325
   },
   {
    "fitur": "slope_1.0",
    "arti": "Segmen ST: flat",
    "koefisien": 0.3287,
-   "odds_ratio": 1.3892
+   "odds_ratio": 1.3892,
+   "ci_bawah": 0.0995,
+   "ci_atas": 0.5345
   },
   {
    "fitur": "restecg_0.0",
    "arti": "EKG: kemungkinan hipertrofi LV",
    "koefisien": 0.1238,
-   "odds_ratio": 1.1318
+   "odds_ratio": 1.1318,
+   "ci_bawah": -0.0825,
+   "ci_atas": 0.3227
   },
   {
    "fitur": "trestbps",
    "arti": "Tekanan darah istirahat (trestbps)",
    "koefisien": 0.1149,
-   "odds_ratio": 1.1217
+   "odds_ratio": 1.1217,
+   "ci_bawah": -0.1138,
+   "ci_atas": 0.343
   },
   {
    "fitur": "chol",
    "arti": "Kolesterol (chol)",
    "koefisien": 0.0819,
-   "odds_ratio": 1.0853
+   "odds_ratio": 1.0853,
+   "ci_bawah": -0.1005,
+   "ci_atas": 0.2993
   },
   {
    "fitur": "fbs",
    "arti": "Gula darah puasa > 120 (fbs)",
    "koefisien": 0.021,
-   "odds_ratio": 1.0212
+   "odds_ratio": 1.0212,
+   "ci_bawah": -0.2263,
+   "ci_atas": 0.2448
   },
   {
    "fitur": "thal_1.0",
    "arti": "Thalium: fixed defect",
    "koefisien": 0.015,
-   "odds_ratio": 1.0151
+   "odds_ratio": 1.0151,
+   "ci_bawah": -0.1436,
+   "ci_atas": 0.1642
   },
   {
    "fitur": "restecg_2.0",
    "arti": "EKG: kelainan ST-T",
    "koefisien": 0.0142,
-   "odds_ratio": 1.0143
+   "odds_ratio": 1.0143,
+   "ci_bawah": -0.06,
+   "ci_atas": 0.0711
   },
   {
    "fitur": "age",
    "arti": "Usia (age)",
    "koefisien": -0.0307,
-   "odds_ratio": 0.9698
+   "odds_ratio": 0.9698,
+   "ci_bawah": -0.2246,
+   "ci_atas": 0.1835
   },
   {
    "fitur": "slope_0.0",
    "arti": "Segmen ST: downsloping",
    "koefisien": -0.0368,
-   "odds_ratio": 0.9639
+   "odds_ratio": 0.9639,
+   "ci_bawah": -0.1988,
+   "ci_atas": 0.139
   },
   {
    "fitur": "cp_1.0",
    "arti": "Nyeri dada: atypical angina",
    "koefisien": -0.0826,
-   "odds_ratio": 0.9207
+   "odds_ratio": 0.9207,
+   "ci_bawah": -0.3042,
+   "ci_atas": 0.1166
   },
   {
    "fitur": "restecg_1.0",
    "arti": "EKG: normal",
    "koefisien": -0.1382,
-   "odds_ratio": 0.8709
+   "odds_ratio": 0.8709,
+   "ci_bawah": -0.3311,
+   "ci_atas": 0.0734
   },
   {
    "fitur": "cp_3.0",
    "arti": "Nyeri dada: typical angina",
    "koefisien": -0.1979,
-   "odds_ratio": 0.8205
+   "odds_ratio": 0.8205,
+   "ci_bawah": -0.386,
+   "ci_atas": 0.029
   },
   {
    "fitur": "cp_2.0",
    "arti": "Nyeri dada: non-anginal pain",
    "koefisien": -0.2678,
-   "odds_ratio": 0.7651
+   "odds_ratio": 0.7651,
+   "ci_bawah": -0.4677,
+   "ci_atas": -0.0536
   },
   {
    "fitur": "slope_2.0",
    "arti": "Segmen ST: upsloping",
    "koefisien": -0.2921,
-   "odds_ratio": 0.7467
+   "odds_ratio": 0.7467,
+   "ci_bawah": -0.4776,
+   "ci_atas": -0.093
   },
   {
    "fitur": "thalach",
    "arti": "Detak jantung maksimum (thalach)",
    "koefisien": -0.2995,
-   "odds_ratio": 0.7412
+   "odds_ratio": 0.7412,
+   "ci_bawah": -0.5277,
+   "ci_atas": -0.0529
   },
   {
    "fitur": "thal_2.0",
    "arti": "Thalium: normal",
    "koefisien": -0.5632,
-   "odds_ratio": 0.5694
+   "odds_ratio": 0.5694,
+   "ci_bawah": -0.7771,
+   "ci_atas": -0.3727
   }
  ],
+ "bootstrap_n": 300,
  "permutation": [
   {
    "fitur": "ca",
