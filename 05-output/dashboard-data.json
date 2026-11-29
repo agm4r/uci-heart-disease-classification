@@ -1,0 +1,2076 @@
+{
+ "sumber": "03-notebook/Kelompok6_Heart_Disease_Prediction.ipynb",
+ "ringkasan": {
+  "jumlah_pasien": 302,
+  "jumlah_sakit": 138,
+  "jumlah_latih": 241,
+  "jumlah_uji": 61,
+  "uji_sakit": 28
+ },
+ "model_terpilih": "Logistic Regression",
+ "batas_skrining": 0.3,
+ "target_recall": 0.9,
+ "model": [
+  {
+   "nama": "SVM",
+   "warna": "#2F6DB5",
+   "parameter": "C=10, gamma=0.01, kernel=rbf",
+   "baseline": {
+    "recall": 0.7818,
+    "precision": 0.8476,
+    "f1": 0.8056,
+    "accuracy": 0.8298,
+    "roc_auc": 0.9002
+   },
+   "cv": {
+    "recall": 0.8,
+    "precision": 0.8684,
+    "f1": 0.828,
+    "accuracy": 0.8505,
+    "roc_auc": 0.9047
+   },
+   "uji": {
+    "accuracy": 0.8361,
+    "precision": 0.875,
+    "recall": 0.75,
+    "f1": 0.8077,
+    "roc_auc": 0.9058
+   },
+   "cm": {
+    "TP": 21,
+    "FN": 7,
+    "TN": 30,
+    "FP": 3
+   },
+   "roc": {
+    "fpr": [
+     0.0,
+     0.0,
+     0.0,
+     0.0303,
+     0.0303,
+     0.0606,
+     0.0606,
+     0.0909,
+     0.1515,
+     0.2121,
+     0.2121,
+     0.2727,
+     0.2727,
+     0.3333,
+     0.3333,
+     0.4545,
+     0.4545,
+     1.0
+    ],
+    "tpr": [
+     0.0,
+     0.0357,
+     0.25,
+     0.25,
+     0.6786,
+     0.6786,
+     0.75,
+     0.75,
+     0.75,
+     0.75,
+     0.8571,
+     0.8571,
+     0.8929,
+     0.8929,
+     0.9286,
+     0.9286,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "nama": "KNN",
+   "warna": "#C46F1A",
+   "parameter": "n_neighbors=3, weights=uniform",
+   "baseline": {
+    "recall": 0.8,
+    "precision": 0.8285,
+    "f1": 0.807,
+    "accuracy": 0.8258,
+    "roc_auc": 0.8835
+   },
+   "cv": {
+    "recall": 0.8182,
+    "precision": 0.8169,
+    "f1": 0.8142,
+    "accuracy": 0.8298,
+    "roc_auc": 0.8599
+   },
+   "uji": {
+    "accuracy": 0.8361,
+    "precision": 0.8462,
+    "recall": 0.7857,
+    "f1": 0.8148,
+    "roc_auc": 0.8734
+   },
+   "cm": {
+    "TP": 22,
+    "FN": 6,
+    "TN": 29,
+    "FP": 4
+   },
+   "roc": {
+    "fpr": [
+     0.0,
+     0.0303,
+     0.1212,
+     0.5152,
+     1.0
+    ],
+    "tpr": [
+     0.0,
+     0.5357,
+     0.7857,
+     0.9286,
+     1.0
+    ]
+   }
+  },
+  {
+   "nama": "Logistic Regression",
+   "warna": "#7A5BA6",
+   "parameter": "C=0.1",
+   "baseline": {
+    "recall": 0.7818,
+    "precision": 0.8441,
+    "f1": 0.8069,
+    "accuracy": 0.8298,
+    "roc_auc": 0.905
+   },
+   "cv": {
+    "recall": 0.7909,
+    "precision": 0.8839,
+    "f1": 0.8307,
+    "accuracy": 0.8546,
+    "roc_auc": 0.9091
+   },
+   "uji": {
+    "accuracy": 0.8525,
+    "precision": 0.88,
+    "recall": 0.7857,
+    "f1": 0.8302,
+    "roc_auc": 0.9232
+   },
+   "cm": {
+    "TP": 22,
+    "FN": 6,
+    "TN": 30,
+    "FP": 3
+   },
+   "roc": {
+    "fpr": [
+     0.0,
+     0.0,
+     0.0,
+     0.0303,
+     0.0303,
+     0.0606,
+     0.0606,
+     0.0909,
+     0.0909,
+     0.2424,
+     0.2424,
+     0.2727,
+     0.2727,
+     0.303,
+     0.303,
+     0.3636,
+     0.3636,
+     1.0
+    ],
+    "tpr": [
+     0.0,
+     0.0357,
+     0.2857,
+     0.2857,
+     0.7143,
+     0.7143,
+     0.75,
+     0.75,
+     0.8214,
+     0.8214,
+     0.8571,
+     0.8571,
+     0.8929,
+     0.8929,
+     0.9286,
+     0.9286,
+     1.0,
+     1.0
+    ]
+   }
+  }
+ ],
+ "batas_oof": [
+  {
+   "batas": 0.5,
+   "recall": 0.7909,
+   "precision": 0.8788,
+   "proporsi_dirujuk": 0.4108,
+   "pasien_sakit_terlewat": 23.0
+  },
+  {
+   "batas": 0.45,
+   "recall": 0.8273,
+   "precision": 0.8198,
+   "proporsi_dirujuk": 0.4606,
+   "pasien_sakit_terlewat": 19.0
+  },
+  {
+   "batas": 0.4,
+   "recall": 0.8364,
+   "precision": 0.7931,
+   "proporsi_dirujuk": 0.4813,
+   "pasien_sakit_terlewat": 18.0
+  },
+  {
+   "batas": 0.35,
+   "recall": 0.8818,
+   "precision": 0.7638,
+   "proporsi_dirujuk": 0.527,
+   "pasien_sakit_terlewat": 13.0
+  },
+  {
+   "batas": 0.3,
+   "recall": 0.9091,
+   "precision": 0.7092,
+   "proporsi_dirujuk": 0.5851,
+   "pasien_sakit_terlewat": 10.0
+  },
+  {
+   "batas": 0.25,
+   "recall": 0.9364,
+   "precision": 0.6478,
+   "proporsi_dirujuk": 0.6598,
+   "pasien_sakit_terlewat": 7.0
+  },
+  {
+   "batas": 0.2,
+   "recall": 0.9636,
+   "precision": 0.6199,
+   "proporsi_dirujuk": 0.7095,
+   "pasien_sakit_terlewat": 4.0
+  },
+  {
+   "batas": 0.15,
+   "recall": 0.9727,
+   "precision": 0.5879,
+   "proporsi_dirujuk": 0.7552,
+   "pasien_sakit_terlewat": 3.0
+  }
+ ],
+ "koefisien": [
+  {
+   "fitur": "ca",
+   "arti": "Jumlah pembuluh menyempit (ca)",
+   "koefisien": 0.6925,
+   "odds_ratio": 1.9988
+  },
+  {
+   "fitur": "thal_3.0",
+   "arti": "Thalium: reversible defect",
+   "koefisien": 0.5481,
+   "odds_ratio": 1.7299
+  },
+  {
+   "fitur": "cp_0.0",
+   "arti": "Nyeri dada: asymptomatic",
+   "koefisien": 0.548,
+   "odds_ratio": 1.7299
+  },
+  {
+   "fitur": "sex",
+   "arti": "Laki-laki (sex)",
+   "koefisien": 0.4807,
+   "odds_ratio": 1.6172
+  },
+  {
+   "fitur": "exang",
+   "arti": "Angina saat olahraga (exang)",
+   "koefisien": 0.4443,
+   "odds_ratio": 1.5593
+  },
+  {
+   "fitur": "oldpeak",
+   "arti": "Depresi ST (oldpeak)",
+   "koefisien": 0.3712,
+   "odds_ratio": 1.4494
+  },
+  {
+   "fitur": "slope_1.0",
+   "arti": "Segmen ST: flat",
+   "koefisien": 0.3287,
+   "odds_ratio": 1.3892
+  },
+  {
+   "fitur": "restecg_0.0",
+   "arti": "EKG: kemungkinan hipertrofi LV",
+   "koefisien": 0.1238,
+   "odds_ratio": 1.1318
+  },
+  {
+   "fitur": "trestbps",
+   "arti": "Tekanan darah istirahat (trestbps)",
+   "koefisien": 0.1149,
+   "odds_ratio": 1.1217
+  },
+  {
+   "fitur": "chol",
+   "arti": "Kolesterol (chol)",
+   "koefisien": 0.0819,
+   "odds_ratio": 1.0853
+  },
+  {
+   "fitur": "fbs",
+   "arti": "Gula darah puasa > 120 (fbs)",
+   "koefisien": 0.021,
+   "odds_ratio": 1.0212
+  },
+  {
+   "fitur": "thal_1.0",
+   "arti": "Thalium: fixed defect",
+   "koefisien": 0.015,
+   "odds_ratio": 1.0151
+  },
+  {
+   "fitur": "restecg_2.0",
+   "arti": "EKG: kelainan ST-T",
+   "koefisien": 0.0142,
+   "odds_ratio": 1.0143
+  },
+  {
+   "fitur": "age",
+   "arti": "Usia (age)",
+   "koefisien": -0.0307,
+   "odds_ratio": 0.9698
+  },
+  {
+   "fitur": "slope_0.0",
+   "arti": "Segmen ST: downsloping",
+   "koefisien": -0.0368,
+   "odds_ratio": 0.9639
+  },
+  {
+   "fitur": "cp_1.0",
+   "arti": "Nyeri dada: atypical angina",
+   "koefisien": -0.0826,
+   "odds_ratio": 0.9207
+  },
+  {
+   "fitur": "restecg_1.0",
+   "arti": "EKG: normal",
+   "koefisien": -0.1382,
+   "odds_ratio": 0.8709
+  },
+  {
+   "fitur": "cp_3.0",
+   "arti": "Nyeri dada: typical angina",
+   "koefisien": -0.1979,
+   "odds_ratio": 0.8205
+  },
+  {
+   "fitur": "cp_2.0",
+   "arti": "Nyeri dada: non-anginal pain",
+   "koefisien": -0.2678,
+   "odds_ratio": 0.7651
+  },
+  {
+   "fitur": "slope_2.0",
+   "arti": "Segmen ST: upsloping",
+   "koefisien": -0.2921,
+   "odds_ratio": 0.7467
+  },
+  {
+   "fitur": "thalach",
+   "arti": "Detak jantung maksimum (thalach)",
+   "koefisien": -0.2995,
+   "odds_ratio": 0.7412
+  },
+  {
+   "fitur": "thal_2.0",
+   "arti": "Thalium: normal",
+   "koefisien": -0.5632,
+   "odds_ratio": 0.5694
+  }
+ ],
+ "permutation": [
+  {
+   "fitur": "ca",
+   "arti": "Jumlah pembuluh menyempit (ca)",
+   "SVM": 0.0995,
+   "KNN": 0.0704,
+   "Logistic Regression": 0.0833,
+   "std_SVM": 0.0293,
+   "std_KNN": 0.0288,
+   "std_Logistic Regression": 0.027,
+   "rata_rata": 0.0844
+  },
+  {
+   "fitur": "cp",
+   "arti": "Tipe nyeri dada (cp)",
+   "SVM": 0.0277,
+   "KNN": 0.0108,
+   "Logistic Regression": 0.0342,
+   "std_SVM": 0.0116,
+   "std_KNN": 0.0236,
+   "std_Logistic Regression": 0.013,
+   "rata_rata": 0.0242
+  },
+  {
+   "fitur": "oldpeak",
+   "arti": "Depresi ST (oldpeak)",
+   "SVM": 0.015,
+   "KNN": 0.0354,
+   "Logistic Regression": 0.0131,
+   "std_SVM": 0.0091,
+   "std_KNN": 0.0238,
+   "std_Logistic Regression": 0.0093,
+   "rata_rata": 0.0211
+  },
+  {
+   "fitur": "thalach",
+   "arti": "Detak jantung maksimum (thalach)",
+   "SVM": 0.007,
+   "KNN": 0.0203,
+   "Logistic Regression": 0.0153,
+   "std_SVM": 0.0093,
+   "std_KNN": 0.0286,
+   "std_Logistic Regression": 0.0124,
+   "rata_rata": 0.0142
+  },
+  {
+   "fitur": "trestbps",
+   "arti": "Tekanan darah istirahat (trestbps)",
+   "SVM": -0.0002,
+   "KNN": 0.0292,
+   "Logistic Regression": 0.0095,
+   "std_SVM": 0.0034,
+   "std_KNN": 0.0193,
+   "std_Logistic Regression": 0.0033,
+   "rata_rata": 0.0129
+  },
+  {
+   "fitur": "sex",
+   "arti": "Laki-laki (sex)",
+   "SVM": 0.0062,
+   "KNN": 0.0299,
+   "Logistic Regression": 0.001,
+   "std_SVM": 0.0071,
+   "std_KNN": 0.0166,
+   "std_Logistic Regression": 0.007,
+   "rata_rata": 0.0124
+  },
+  {
+   "fitur": "exang",
+   "arti": "Angina saat olahraga (exang)",
+   "SVM": 0.0077,
+   "KNN": 0.0206,
+   "Logistic Regression": 0.0035,
+   "std_SVM": 0.0061,
+   "std_KNN": 0.0216,
+   "std_Logistic Regression": 0.0042,
+   "rata_rata": 0.0106
+  },
+  {
+   "fitur": "thal",
+   "arti": "Hasil tes thalium (thal)",
+   "SVM": 0.0128,
+   "KNN": 0.0098,
+   "Logistic Regression": 0.0088,
+   "std_SVM": 0.0188,
+   "std_KNN": 0.0297,
+   "std_Logistic Regression": 0.0192,
+   "rata_rata": 0.0105
+  },
+  {
+   "fitur": "restecg",
+   "arti": "Hasil EKG istirahat (restecg)",
+   "SVM": -0.0023,
+   "KNN": 0.0146,
+   "Logistic Regression": 0.0039,
+   "std_SVM": 0.0022,
+   "std_KNN": 0.0141,
+   "std_Logistic Regression": 0.0041,
+   "rata_rata": 0.0054
+  },
+  {
+   "fitur": "age",
+   "arti": "Usia (age)",
+   "SVM": -0.0034,
+   "KNN": 0.016,
+   "Logistic Regression": 0.0018,
+   "std_SVM": 0.0027,
+   "std_KNN": 0.0238,
+   "std_Logistic Regression": 0.0017,
+   "rata_rata": 0.0048
+  },
+  {
+   "fitur": "chol",
+   "arti": "Kolesterol (chol)",
+   "SVM": -0.0012,
+   "KNN": 0.0038,
+   "Logistic Regression": 0.002,
+   "std_SVM": 0.0032,
+   "std_KNN": 0.0181,
+   "std_Logistic Regression": 0.0026,
+   "rata_rata": 0.0015
+  },
+  {
+   "fitur": "fbs",
+   "arti": "Gula darah puasa > 120 (fbs)",
+   "SVM": 0.0012,
+   "KNN": -0.0001,
+   "Logistic Regression": 0.0,
+   "std_SVM": 0.0011,
+   "std_KNN": 0.011,
+   "std_Logistic Regression": 0.0006,
+   "rata_rata": 0.0004
+  },
+  {
+   "fitur": "slope",
+   "arti": "Kemiringan segmen ST (slope)",
+   "SVM": -0.0028,
+   "KNN": 0.0014,
+   "Logistic Regression": -0.0022,
+   "std_SVM": 0.0145,
+   "std_KNN": 0.0259,
+   "std_Logistic Regression": 0.0111,
+   "rata_rata": -0.0012
+  }
+ ],
+ "tanda_risiko": [
+  {
+   "jumlah_tanda": 0,
+   "jumlah_pasien": 74,
+   "pasien_sakit": 4,
+   "proporsi_sakit": 0.0541
+  },
+  {
+   "jumlah_tanda": 1,
+   "jumlah_pasien": 81,
+   "pasien_sakit": 15,
+   "proporsi_sakit": 0.1852
+  },
+  {
+   "jumlah_tanda": 2,
+   "jumlah_pasien": 48,
+   "pasien_sakit": 27,
+   "proporsi_sakit": 0.5625
+  },
+  {
+   "jumlah_tanda": 3,
+   "jumlah_pasien": 47,
+   "pasien_sakit": 41,
+   "proporsi_sakit": 0.8723
+  },
+  {
+   "jumlah_tanda": 4,
+   "jumlah_pasien": 37,
+   "pasien_sakit": 36,
+   "proporsi_sakit": 0.973
+  },
+  {
+   "jumlah_tanda": 5,
+   "jumlah_pasien": 15,
+   "pasien_sakit": 15,
+   "proporsi_sakit": 1.0
+  }
+ ],
+ "pasien_uji": [
+  {
+   "id": 121,
+   "probabilitas": 0.1698,
+   "diagnosis": 0,
+   "zona": "Risiko rendah",
+   "faktor": "Nyeri dada: asymptomatic, Laki-laki (sex), EKG: kemungkinan hipertrofi LV",
+   "data": {
+    "age": 59.0,
+    "sex": 1.0,
+    "cp": 0.0,
+    "trestbps": 138.0,
+    "chol": 271.0,
+    "fbs": 0.0,
+    "restecg": 0.0,
+    "thalach": 182.0,
+    "exang": 0.0,
+    "oldpeak": 0.0,
+    "slope": 2.0,
+    "ca": 0.0,
+    "thal": 2.0
+   }
+  },
+  {
+   "id": 150,
+   "probabilitas": 0.5938,
+   "diagnosis": 0,
+   "zona": "Risiko tinggi",
+   "faktor": "Nyeri dada: asymptomatic, Laki-laki (sex), Depresi ST besar",
+   "data": {
+    "age": 66.0,
+    "sex": 1.0,
+    "cp": 0.0,
+    "trestbps": 160.0,
+    "chol": 228.0,
+    "fbs": 0.0,
+    "restecg": 0.0,
+    "thalach": 138.0,
+    "exang": 0.0,
+    "oldpeak": 2.3,
+    "slope": 2.0,
+    "ca": 0.0,
+    "thal": 1.0
+   }
+  },
+  {
+   "id": 50,
+   "probabilitas": 0.0894,
+   "diagnosis": 0,
+   "zona": "Risiko rendah",
+   "faktor": "EKG: kemungkinan hipertrofi LV",
+   "data": {
+    "age": 51.0,
+    "sex": 0.0,
+    "cp": 2.0,
+    "trestbps": 130.0,
+    "chol": 256.0,
+    "fbs": 0.0,
+    "restecg": 0.0,
+    "thalach": 149.0,
+    "exang": 0.0,
+    "oldpeak": 0.5,
+    "slope": 2.0,
+    "ca": 0.0,
+    "thal": 2.0
+   }
+  },
+  {
+   "id": 58,
+   "probabilitas": 0.0827,
+   "diagnosis": 0,
+   "zona": "Risiko rendah",
+   "faktor": "Laki-laki (sex), EKG: kemungkinan hipertrofi LV, Usia lebih muda",
+   "data": {
+    "age": 34.0,
+    "sex": 1.0,
+    "cp": 3.0,
+    "trestbps": 118.0,
+    "chol": 182.0,
+    "fbs": 0.0,
+    "restecg": 0.0,
+    "thalach": 174.0,
+    "exang": 0.0,
+    "oldpeak": 0.0,
+    "slope": 2.0,
+    "ca": 0.0,
+    "thal": 2.0
+   }
+  },
+  {
+   "id": 37,
+   "probabilitas": 0.3744,
+   "diagnosis": 0,
+   "zona": "Risiko sedang",
+   "faktor": "Thalium: reversible defect, Laki-laki (sex), Depresi ST besar",
+   "data": {
+    "age": 54.0,
+    "sex": 1.0,
+    "cp": 2.0,
+    "trestbps": 150.0,
+    "chol": 232.0,
+    "fbs": 0.0,
+    "restecg": 0.0,
+    "thalach": 165.0,
+    "exang": 0.0,
+    "oldpeak": 1.6,
+    "slope": 2.0,
+    "ca": 0.0,
+    "thal": 3.0
+   }
+  },
+  {
+   "id": 136,
+   "probabilitas": 0.0985,
+   "diagnosis": 0,
+   "zona": "Risiko rendah",
+   "faktor": "Detak jantung maksimum rendah",
+   "data": {
+    "age": 60.0,
+    "sex": 0.0,
+    "cp": 2.0,
+    "trestbps": 120.0,
+    "chol": 178.0,
+    "fbs": 1.0,
+    "restecg": 1.0,
+    "thalach": 96.0,
+    "exang": 0.0,
+    "oldpeak": 0.0,
+    "slope": 2.0,
+    "ca": 0.0,
+    "thal": 2.0
+   }
+  },
+  {
+   "id": 102,
+   "probabilitas": 0.1609,
+   "diagnosis": 0,
+   "zona": "Risiko rendah",
+   "faktor": "Jumlah pembuluh menyempit (ca), Tekanan darah tinggi",
+   "data": {
+    "age": 63.0,
+    "sex": 0.0,
+    "cp": 1.0,
+    "trestbps": 140.0,
+    "chol": 195.0,
+    "fbs": 0.0,
+    "restecg": 1.0,
+    "thalach": 179.0,
+    "exang": 0.0,
+    "oldpeak": 0.0,
+    "slope": 2.0,
+    "ca": 2.0,
+    "thal": 2.0
+   }
+  },
+  {
+   "id": 129,
+   "probabilitas": 0.3023,
+   "diagnosis": 0,
+   "zona": "Risiko sedang",
+   "faktor": "Jumlah pembuluh menyempit (ca), Angina saat olahraga (exang), Detak jantung maksimum rendah",
+   "data": {
+    "age": 74.0,
+    "sex": 0.0,
+    "cp": 1.0,
+    "trestbps": 120.0,
+    "chol": 269.0,
+    "fbs": 0.0,
+    "restecg": 0.0,
+    "thalach": 121.0,
+    "exang": 1.0,
+    "oldpeak": 0.2,
+    "slope": 2.0,
+    "ca": 1.0,
+    "thal": 2.0
+   }
+  },
+  {
+   "id": 238,
+   "probabilitas": 0.5852,
+   "diagnosis": 1,
+   "zona": "Risiko tinggi",
+   "faktor": "Thalium: reversible defect, Nyeri dada: asymptomatic, Laki-laki (sex)",
+   "data": {
+    "age": 35.0,
+    "sex": 1.0,
+    "cp": 0.0,
+    "trestbps": 126.0,
+    "chol": 282.0,
+    "fbs": 0.0,
+    "restecg": 0.0,
+    "thalach": 156.0,
+    "exang": 1.0,
+    "oldpeak": 0.0,
+    "slope": 2.0,
+    "ca": 0.0,
+    "thal": 3.0
+   }
+  },
+  {
+   "id": 107,
+   "probabilitas": 0.3694,
+   "diagnosis": 0,
+   "zona": "Risiko sedang",
+   "faktor": "Nyeri dada: asymptomatic, Angina saat olahraga (exang), Segmen ST: flat",
+   "data": {
+    "age": 45.0,
+    "sex": 0.0,
+    "cp": 0.0,
+    "trestbps": 138.0,
+    "chol": 236.0,
+    "fbs": 0.0,
+    "restecg": 0.0,
+    "thalach": 152.0,
+    "exang": 1.0,
+    "oldpeak": 0.2,
+    "slope": 1.0,
+    "ca": 0.0,
+    "thal": 2.0
+   }
+  },
+  {
+   "id": 260,
+   "probabilitas": 0.2564,
+   "diagnosis": 1,
+   "zona": "Risiko rendah",
+   "faktor": "Jumlah pembuluh menyempit (ca), Nyeri dada: asymptomatic, Laki-laki (sex)",
+   "data": {
+    "age": 52.0,
+    "sex": 1.0,
+    "cp": 0.0,
+    "trestbps": 112.0,
+    "chol": 230.0,
+    "fbs": 0.0,
+    "restecg": 1.0,
+    "thalach": 160.0,
+    "exang": 0.0,
+    "oldpeak": 0.0,
+    "slope": 2.0,
+    "ca": 1.0,
+    "thal": 2.0
+   }
+  },
+  {
+   "id": 14,
+   "probabilitas": 0.1091,
+   "diagnosis": 0,
+   "zona": "Risiko rendah",
+   "faktor": "EKG: kemungkinan hipertrofi LV, Tekanan darah tinggi, Kolesterol tinggi",
+   "data": {
+    "age": 58.0,
+    "sex": 0.0,
+    "cp": 3.0,
+    "trestbps": 150.0,
+    "chol": 283.0,
+    "fbs": 1.0,
+    "restecg": 0.0,
+    "thalach": 162.0,
+    "exang": 0.0,
+    "oldpeak": 1.0,
+    "slope": 2.0,
+    "ca": 0.0,
+    "thal": 2.0
+   }
+  },
+  {
+   "id": 163,
+   "probabilitas": 0.068,
+   "diagnosis": 0,
+   "zona": "Risiko rendah",
+   "faktor": "Laki-laki (sex), Usia lebih muda",
+   "data": {
+    "age": 38.0,
+    "sex": 1.0,
+    "cp": 2.0,
+    "trestbps": 138.0,
+    "chol": 175.0,
+    "fbs": 0.0,
+    "restecg": 1.0,
+    "thalach": 173.0,
+    "exang": 0.0,
+    "oldpeak": 0.0,
+    "slope": 2.0,
+    "ca": null,
+    "thal": 2.0
+   }
+  },
+  {
+   "id": 247,
+   "probabilitas": 0.4496,
+   "diagnosis": 1,
+   "zona": "Risiko sedang",
+   "faktor": "Jumlah pembuluh menyempit (ca), Thalium: reversible defect, Laki-laki (sex)",
+   "data": {
+    "age": 54.0,
+    "sex": 1.0,
+    "cp": 1.0,
+    "trestbps": 192.0,
+    "chol": 283.0,
+    "fbs": 0.0,
+    "restecg": 0.0,
+    "thalach": 195.0,
+    "exang": 0.0,
+    "oldpeak": 0.0,
+    "slope": 2.0,
+    "ca": 1.0,
+    "thal": 3.0
+   }
+  },
+  {
+   "id": 191,
+   "probabilitas": 0.8503,
+   "diagnosis": 1,
+   "zona": "Risiko tinggi",
+   "faktor": "Jumlah pembuluh menyempit (ca), Thalium: reversible defect, Nyeri dada: asymptomatic",
+   "data": {
+    "age": 54.0,
+    "sex": 1.0,
+    "cp": 0.0,
+    "trestbps": 120.0,
+    "chol": 188.0,
+    "fbs": 0.0,
+    "restecg": 1.0,
+    "thalach": 113.0,
+    "exang": 0.0,
+    "oldpeak": 1.4,
+    "slope": 1.0,
+    "ca": 1.0,
+    "thal": 3.0
+   }
+  },
+  {
+   "id": 297,
+   "probabilitas": 0.6661,
+   "diagnosis": 1,
+   "zona": "Risiko tinggi",
+   "faktor": "Thalium: reversible defect, Nyeri dada: asymptomatic, Angina saat olahraga (exang)",
+   "data": {
+    "age": 57.0,
+    "sex": 0.0,
+    "cp": 0.0,
+    "trestbps": 140.0,
+    "chol": 241.0,
+    "fbs": 0.0,
+    "restecg": 1.0,
+    "thalach": 123.0,
+    "exang": 1.0,
+    "oldpeak": 0.2,
+    "slope": 1.0,
+    "ca": 0.0,
+    "thal": 3.0
+   }
+  },
+  {
+   "id": 233,
+   "probabilitas": 0.946,
+   "diagnosis": 1,
+   "zona": "Risiko tinggi",
+   "faktor": "Jumlah pembuluh menyempit (ca), Detak jantung maksimum rendah, Nyeri dada: asymptomatic",
+   "data": {
+    "age": 70.0,
+    "sex": 1.0,
+    "cp": 0.0,
+    "trestbps": 130.0,
+    "chol": 322.0,
+    "fbs": 0.0,
+    "restecg": 0.0,
+    "thalach": 109.0,
+    "exang": 0.0,
+    "oldpeak": 2.4,
+    "slope": 1.0,
+    "ca": 3.0,
+    "thal": 2.0
+   }
+  },
+  {
+   "id": 106,
+   "probabilitas": 0.446,
+   "diagnosis": 0,
+   "zona": "Risiko sedang",
+   "faktor": "Jumlah pembuluh menyempit (ca), Laki-laki (sex), Segmen ST: flat",
+   "data": {
+    "age": 69.0,
+    "sex": 1.0,
+    "cp": 3.0,
+    "trestbps": 160.0,
+    "chol": 234.0,
+    "fbs": 1.0,
+    "restecg": 0.0,
+    "thalach": 131.0,
+    "exang": 0.0,
+    "oldpeak": 0.1,
+    "slope": 1.0,
+    "ca": 1.0,
+    "thal": 2.0
+   }
+  },
+  {
+   "id": 279,
+   "probabilitas": 0.779,
+   "diagnosis": 1,
+   "zona": "Risiko tinggi",
+   "faktor": "Nyeri dada: asymptomatic, Laki-laki (sex), Angina saat olahraga (exang)",
+   "data": {
+    "age": 42.0,
+    "sex": 1.0,
+    "cp": 0.0,
+    "trestbps": 136.0,
+    "chol": 315.0,
+    "fbs": 0.0,
+    "restecg": 1.0,
+    "thalach": 125.0,
+    "exang": 1.0,
+    "oldpeak": 1.8,
+    "slope": 1.0,
+    "ca": 0.0,
+    "thal": 1.0
+   }
+  },
+  {
+   "id": 300,
+   "probabilitas": 0.8867,
+   "diagnosis": 1,
+   "zona": "Risiko tinggi",
+   "faktor": "Jumlah pembuluh menyempit (ca), Thalium: reversible defect, Nyeri dada: asymptomatic",
+   "data": {
+    "age": 57.0,
+    "sex": 1.0,
+    "cp": 0.0,
+    "trestbps": 130.0,
+    "chol": 131.0,
+    "fbs": 0.0,
+    "restecg": 1.0,
+    "thalach": 115.0,
+    "exang": 1.0,
+    "oldpeak": 1.2,
+    "slope": 1.0,
+    "ca": 1.0,
+    "thal": 3.0
+   }
+  },
+  {
+   "id": 20,
+   "probabilitas": 0.563,
+   "diagnosis": 0,
+   "zona": "Risiko tinggi",
+   "faktor": "Thalium: reversible defect, Nyeri dada: asymptomatic, Laki-laki (sex)",
+   "data": {
+    "age": 59.0,
+    "sex": 1.0,
+    "cp": 0.0,
+    "trestbps": 135.0,
+    "chol": 234.0,
+    "fbs": 0.0,
+    "restecg": 1.0,
+    "thalach": 161.0,
+    "exang": 0.0,
+    "oldpeak": 0.5,
+    "slope": 1.0,
+    "ca": 0.0,
+    "thal": 3.0
+   }
+  },
+  {
+   "id": 149,
+   "probabilitas": 0.0862,
+   "diagnosis": 0,
+   "zona": "Risiko rendah",
+   "faktor": "Laki-laki (sex)",
+   "data": {
+    "age": 42.0,
+    "sex": 1.0,
+    "cp": 2.0,
+    "trestbps": 130.0,
+    "chol": 180.0,
+    "fbs": 0.0,
+    "restecg": 1.0,
+    "thalach": 150.0,
+    "exang": 0.0,
+    "oldpeak": 0.0,
+    "slope": 2.0,
+    "ca": 0.0,
+    "thal": 2.0
+   }
+  },
+  {
+   "id": 286,
+   "probabilitas": 0.2267,
+   "diagnosis": 1,
+   "zona": "Risiko rendah",
+   "faktor": "Jumlah pembuluh menyempit (ca), Laki-laki (sex), Tekanan darah tinggi",
+   "data": {
+    "age": 57.0,
+    "sex": 1.0,
+    "cp": 1.0,
+    "trestbps": 154.0,
+    "chol": 232.0,
+    "fbs": 0.0,
+    "restecg": 0.0,
+    "thalach": 164.0,
+    "exang": 0.0,
+    "oldpeak": 0.0,
+    "slope": 2.0,
+    "ca": 1.0,
+    "thal": 2.0
+   }
+  },
+  {
+   "id": 99,
+   "probabilitas": 0.4375,
+   "diagnosis": 0,
+   "zona": "Risiko sedang",
+   "faktor": "Jumlah pembuluh menyempit (ca), Laki-laki (sex), EKG: kemungkinan hipertrofi LV",
+   "data": {
+    "age": 53.0,
+    "sex": 1.0,
+    "cp": 2.0,
+    "trestbps": 130.0,
+    "chol": 246.0,
+    "fbs": 1.0,
+    "restecg": 0.0,
+    "thalach": 173.0,
+    "exang": 0.0,
+    "oldpeak": 0.0,
+    "slope": 2.0,
+    "ca": 3.0,
+    "thal": 2.0
+   }
+  },
+  {
+   "id": 240,
+   "probabilitas": 0.3706,
+   "diagnosis": 1,
+   "zona": "Risiko sedang",
+   "faktor": "Nyeri dada: asymptomatic, Angina saat olahraga (exang), Segmen ST: flat",
+   "data": {
+    "age": 59.0,
+    "sex": 0.0,
+    "cp": 0.0,
+    "trestbps": 174.0,
+    "chol": 249.0,
+    "fbs": 0.0,
+    "restecg": 1.0,
+    "thalach": 143.0,
+    "exang": 1.0,
+    "oldpeak": 0.0,
+    "slope": 1.0,
+    "ca": 0.0,
+    "thal": 2.0
+   }
+  },
+  {
+   "id": 154,
+   "probabilitas": 0.1067,
+   "diagnosis": 0,
+   "zona": "Risiko rendah",
+   "faktor": "Segmen ST: flat, Usia lebih muda",
+   "data": {
+    "age": 39.0,
+    "sex": 0.0,
+    "cp": 2.0,
+    "trestbps": 138.0,
+    "chol": 220.0,
+    "fbs": 0.0,
+    "restecg": 1.0,
+    "thalach": 152.0,
+    "exang": 0.0,
+    "oldpeak": 0.0,
+    "slope": 1.0,
+    "ca": 0.0,
+    "thal": 2.0
+   }
+  },
+  {
+   "id": 130,
+   "probabilitas": 0.1053,
+   "diagnosis": 0,
+   "zona": "Risiko rendah",
+   "faktor": "Jumlah pembuluh menyempit (ca), Tekanan darah tinggi",
+   "data": {
+    "age": 54.0,
+    "sex": 0.0,
+    "cp": 2.0,
+    "trestbps": 160.0,
+    "chol": 201.0,
+    "fbs": 0.0,
+    "restecg": 1.0,
+    "thalach": 163.0,
+    "exang": 0.0,
+    "oldpeak": 0.0,
+    "slope": 2.0,
+    "ca": 1.0,
+    "thal": 2.0
+   }
+  },
+  {
+   "id": 207,
+   "probabilitas": 0.8965,
+   "diagnosis": 1,
+   "zona": "Risiko tinggi",
+   "faktor": "Jumlah pembuluh menyempit (ca), Thalium: reversible defect, Laki-laki (sex)",
+   "data": {
+    "age": 49.0,
+    "sex": 1.0,
+    "cp": 2.0,
+    "trestbps": 120.0,
+    "chol": 188.0,
+    "fbs": 0.0,
+    "restecg": 1.0,
+    "thalach": 139.0,
+    "exang": 0.0,
+    "oldpeak": 2.0,
+    "slope": 1.0,
+    "ca": 3.0,
+    "thal": 3.0
+   }
+  },
+  {
+   "id": 1,
+   "probabilitas": 0.2024,
+   "diagnosis": 0,
+   "zona": "Risiko rendah",
+   "faktor": "Depresi ST besar, Laki-laki (sex), Usia lebih muda",
+   "data": {
+    "age": 37.0,
+    "sex": 1.0,
+    "cp": 2.0,
+    "trestbps": 130.0,
+    "chol": 250.0,
+    "fbs": 0.0,
+    "restecg": 1.0,
+    "thalach": 187.0,
+    "exang": 0.0,
+    "oldpeak": 3.5,
+    "slope": 0.0,
+    "ca": 0.0,
+    "thal": 2.0
+   }
+  },
+  {
+   "id": 284,
+   "probabilitas": 0.9628,
+   "diagnosis": 1,
+   "zona": "Risiko tinggi",
+   "faktor": "Jumlah pembuluh menyempit (ca), Thalium: reversible defect, Nyeri dada: asymptomatic",
+   "data": {
+    "age": 46.0,
+    "sex": 1.0,
+    "cp": 0.0,
+    "trestbps": 140.0,
+    "chol": 311.0,
+    "fbs": 0.0,
+    "restecg": 1.0,
+    "thalach": 120.0,
+    "exang": 1.0,
+    "oldpeak": 1.8,
+    "slope": 1.0,
+    "ca": 2.0,
+    "thal": 3.0
+   }
+  },
+  {
+   "id": 63,
+   "probabilitas": 0.3408,
+   "diagnosis": 0,
+   "zona": "Risiko sedang",
+   "faktor": "Laki-laki (sex), Segmen ST: flat, Detak jantung maksimum rendah",
+   "data": {
+    "age": 41.0,
+    "sex": 1.0,
+    "cp": 1.0,
+    "trestbps": 135.0,
+    "chol": 203.0,
+    "fbs": 0.0,
+    "restecg": 1.0,
+    "thalach": 132.0,
+    "exang": 0.0,
+    "oldpeak": 0.0,
+    "slope": 1.0,
+    "ca": 0.0,
+    "thal": 1.0
+   }
+  },
+  {
+   "id": 252,
+   "probabilitas": 0.845,
+   "diagnosis": 1,
+   "zona": "Risiko tinggi",
+   "faktor": "Jumlah pembuluh menyempit (ca), Nyeri dada: asymptomatic, Laki-laki (sex)",
+   "data": {
+    "age": 67.0,
+    "sex": 1.0,
+    "cp": 0.0,
+    "trestbps": 100.0,
+    "chol": 299.0,
+    "fbs": 0.0,
+    "restecg": 0.0,
+    "thalach": 125.0,
+    "exang": 1.0,
+    "oldpeak": 0.9,
+    "slope": 1.0,
+    "ca": 2.0,
+    "thal": 2.0
+   }
+  },
+  {
+   "id": 164,
+   "probabilitas": 0.9603,
+   "diagnosis": 1,
+   "zona": "Risiko tinggi",
+   "faktor": "Jumlah pembuluh menyempit (ca), Detak jantung maksimum rendah, Nyeri dada: asymptomatic",
+   "data": {
+    "age": 67.0,
+    "sex": 1.0,
+    "cp": 0.0,
+    "trestbps": 160.0,
+    "chol": 286.0,
+    "fbs": 0.0,
+    "restecg": 0.0,
+    "thalach": 108.0,
+    "exang": 1.0,
+    "oldpeak": 1.5,
+    "slope": 1.0,
+    "ca": 3.0,
+    "thal": 2.0
+   }
+  },
+  {
+   "id": 158,
+   "probabilitas": 0.4352,
+   "diagnosis": 0,
+   "zona": "Risiko sedang",
+   "faktor": "Thalium: reversible defect, Laki-laki (sex), Segmen ST: flat",
+   "data": {
+    "age": 58.0,
+    "sex": 1.0,
+    "cp": 1.0,
+    "trestbps": 125.0,
+    "chol": 220.0,
+    "fbs": 0.0,
+    "restecg": 1.0,
+    "thalach": 144.0,
+    "exang": 0.0,
+    "oldpeak": 0.4,
+    "slope": 1.0,
+    "ca": null,
+    "thal": 3.0
+   }
+  },
+  {
+   "id": 57,
+   "probabilitas": 0.1484,
+   "diagnosis": 0,
+   "zona": "Risiko rendah",
+   "faktor": "Nyeri dada: asymptomatic, Laki-laki (sex), EKG: kemungkinan hipertrofi LV",
+   "data": {
+    "age": 45.0,
+    "sex": 1.0,
+    "cp": 0.0,
+    "trestbps": 115.0,
+    "chol": 260.0,
+    "fbs": 0.0,
+    "restecg": 0.0,
+    "thalach": 185.0,
+    "exang": 0.0,
+    "oldpeak": 0.0,
+    "slope": 2.0,
+    "ca": 0.0,
+    "thal": 2.0
+   }
+  },
+  {
+   "id": 166,
+   "probabilitas": 0.7349,
+   "diagnosis": 1,
+   "zona": "Risiko tinggi",
+   "faktor": "Jumlah pembuluh menyempit (ca), Depresi ST besar, Nyeri dada: asymptomatic",
+   "data": {
+    "age": 62.0,
+    "sex": 0.0,
+    "cp": 0.0,
+    "trestbps": 140.0,
+    "chol": 268.0,
+    "fbs": 0.0,
+    "restecg": 0.0,
+    "thalach": 160.0,
+    "exang": 0.0,
+    "oldpeak": 3.6,
+    "slope": 0.0,
+    "ca": 2.0,
+    "thal": 2.0
+   }
+  },
+  {
+   "id": 116,
+   "probabilitas": 0.2628,
+   "diagnosis": 0,
+   "zona": "Risiko rendah",
+   "faktor": "Laki-laki (sex), Segmen ST: flat, Depresi ST besar",
+   "data": {
+    "age": 41.0,
+    "sex": 1.0,
+    "cp": 2.0,
+    "trestbps": 130.0,
+    "chol": 214.0,
+    "fbs": 0.0,
+    "restecg": 0.0,
+    "thalach": 168.0,
+    "exang": 0.0,
+    "oldpeak": 2.0,
+    "slope": 1.0,
+    "ca": 0.0,
+    "thal": 2.0
+   }
+  },
+  {
+   "id": 193,
+   "probabilitas": 0.3592,
+   "diagnosis": 1,
+   "zona": "Risiko sedang",
+   "faktor": "Depresi ST besar, Laki-laki (sex), Segmen ST: flat",
+   "data": {
+    "age": 60.0,
+    "sex": 1.0,
+    "cp": 2.0,
+    "trestbps": 140.0,
+    "chol": 185.0,
+    "fbs": 0.0,
+    "restecg": 0.0,
+    "thalach": 155.0,
+    "exang": 0.0,
+    "oldpeak": 3.0,
+    "slope": 1.0,
+    "ca": 0.0,
+    "thal": 2.0
+   }
+  },
+  {
+   "id": 92,
+   "probabilitas": 0.0733,
+   "diagnosis": 0,
+   "zona": "Risiko rendah",
+   "faktor": "Laki-laki (sex)",
+   "data": {
+    "age": 52.0,
+    "sex": 1.0,
+    "cp": 2.0,
+    "trestbps": 138.0,
+    "chol": 223.0,
+    "fbs": 0.0,
+    "restecg": 1.0,
+    "thalach": 169.0,
+    "exang": 0.0,
+    "oldpeak": 0.0,
+    "slope": 2.0,
+    "ca": null,
+    "thal": 2.0
+   }
+  },
+  {
+   "id": 290,
+   "probabilitas": 0.9573,
+   "diagnosis": 1,
+   "zona": "Risiko tinggi",
+   "faktor": "Jumlah pembuluh menyempit (ca), Depresi ST besar, Nyeri dada: asymptomatic",
+   "data": {
+    "age": 58.0,
+    "sex": 1.0,
+    "cp": 0.0,
+    "trestbps": 114.0,
+    "chol": 318.0,
+    "fbs": 0.0,
+    "restecg": 2.0,
+    "thalach": 140.0,
+    "exang": 0.0,
+    "oldpeak": 4.4,
+    "slope": 0.0,
+    "ca": 3.0,
+    "thal": 1.0
+   }
+  },
+  {
+   "id": 52,
+   "probabilitas": 0.8896,
+   "diagnosis": 0,
+   "zona": "Risiko tinggi",
+   "faktor": "Jumlah pembuluh menyempit (ca), Thalium: reversible defect, Laki-laki (sex)",
+   "data": {
+    "age": 62.0,
+    "sex": 1.0,
+    "cp": 2.0,
+    "trestbps": 130.0,
+    "chol": 231.0,
+    "fbs": 0.0,
+    "restecg": 1.0,
+    "thalach": 146.0,
+    "exang": 0.0,
+    "oldpeak": 1.8,
+    "slope": 1.0,
+    "ca": 3.0,
+    "thal": 3.0
+   }
+  },
+  {
+   "id": 225,
+   "probabilitas": 0.8348,
+   "diagnosis": 1,
+   "zona": "Risiko tinggi",
+   "faktor": "Jumlah pembuluh menyempit (ca), Detak jantung maksimum rendah, Thalium: reversible defect",
+   "data": {
+    "age": 62.0,
+    "sex": 1.0,
+    "cp": 1.0,
+    "trestbps": 120.0,
+    "chol": 281.0,
+    "fbs": 0.0,
+    "restecg": 0.0,
+    "thalach": 103.0,
+    "exang": 0.0,
+    "oldpeak": 1.4,
+    "slope": 1.0,
+    "ca": 1.0,
+    "thal": 3.0
+   }
+  },
+  {
+   "id": 289,
+   "probabilitas": 0.5489,
+   "diagnosis": 1,
+   "zona": "Risiko tinggi",
+   "faktor": "Jumlah pembuluh menyempit (ca), Thalium: reversible defect, Nyeri dada: asymptomatic",
+   "data": {
+    "age": 61.0,
+    "sex": 1.0,
+    "cp": 0.0,
+    "trestbps": 148.0,
+    "chol": 203.0,
+    "fbs": 0.0,
+    "restecg": 1.0,
+    "thalach": 161.0,
+    "exang": 0.0,
+    "oldpeak": 0.0,
+    "slope": 2.0,
+    "ca": 1.0,
+    "thal": 3.0
+   }
+  },
+  {
+   "id": 172,
+   "probabilitas": 0.7557,
+   "diagnosis": 1,
+   "zona": "Risiko tinggi",
+   "faktor": "Jumlah pembuluh menyempit (ca), Depresi ST besar, Thalium: reversible defect",
+   "data": {
+    "age": 58.0,
+    "sex": 1.0,
+    "cp": 2.0,
+    "trestbps": 132.0,
+    "chol": 224.0,
+    "fbs": 0.0,
+    "restecg": 0.0,
+    "thalach": 173.0,
+    "exang": 0.0,
+    "oldpeak": 3.2,
+    "slope": 2.0,
+    "ca": 2.0,
+    "thal": 3.0
+   }
+  },
+  {
+   "id": 87,
+   "probabilitas": 0.2136,
+   "diagnosis": 0,
+   "zona": "Risiko rendah",
+   "faktor": "Thalium: reversible defect, Laki-laki (sex)",
+   "data": {
+    "age": 46.0,
+    "sex": 1.0,
+    "cp": 1.0,
+    "trestbps": 101.0,
+    "chol": 197.0,
+    "fbs": 1.0,
+    "restecg": 1.0,
+    "thalach": 156.0,
+    "exang": 0.0,
+    "oldpeak": 0.0,
+    "slope": 2.0,
+    "ca": 0.0,
+    "thal": 3.0
+   }
+  },
+  {
+   "id": 48,
+   "probabilitas": 0.1094,
+   "diagnosis": 0,
+   "zona": "Risiko rendah",
+   "faktor": "Detak jantung maksimum rendah, EKG: kemungkinan hipertrofi LV",
+   "data": {
+    "age": 53.0,
+    "sex": 0.0,
+    "cp": 2.0,
+    "trestbps": 128.0,
+    "chol": 216.0,
+    "fbs": 0.0,
+    "restecg": 0.0,
+    "thalach": 115.0,
+    "exang": 0.0,
+    "oldpeak": 0.0,
+    "slope": 2.0,
+    "ca": 0.0,
+    "thal": null
+   }
+  },
+  {
+   "id": 235,
+   "probabilitas": 0.7355,
+   "diagnosis": 1,
+   "zona": "Risiko tinggi",
+   "faktor": "Jumlah pembuluh menyempit (ca), Thalium: reversible defect, Nyeri dada: asymptomatic",
+   "data": {
+    "age": 58.0,
+    "sex": 1.0,
+    "cp": 0.0,
+    "trestbps": 125.0,
+    "chol": 300.0,
+    "fbs": 0.0,
+    "restecg": 0.0,
+    "thalach": 171.0,
+    "exang": 0.0,
+    "oldpeak": 0.0,
+    "slope": 2.0,
+    "ca": 2.0,
+    "thal": 3.0
+   }
+  },
+  {
+   "id": 88,
+   "probabilitas": 0.1256,
+   "diagnosis": 0,
+   "zona": "Risiko rendah",
+   "faktor": "Segmen ST: flat, Depresi ST besar",
+   "data": {
+    "age": 54.0,
+    "sex": 0.0,
+    "cp": 2.0,
+    "trestbps": 110.0,
+    "chol": 214.0,
+    "fbs": 0.0,
+    "restecg": 1.0,
+    "thalach": 158.0,
+    "exang": 0.0,
+    "oldpeak": 1.6,
+    "slope": 1.0,
+    "ca": 0.0,
+    "thal": 2.0
+   }
+  },
+  {
+   "id": 255,
+   "probabilitas": 0.9724,
+   "diagnosis": 1,
+   "zona": "Risiko tinggi",
+   "faktor": "Jumlah pembuluh menyempit (ca), Depresi ST besar, Thalium: reversible defect",
+   "data": {
+    "age": 58.0,
+    "sex": 1.0,
+    "cp": 0.0,
+    "trestbps": 128.0,
+    "chol": 259.0,
+    "fbs": 0.0,
+    "restecg": 0.0,
+    "thalach": 130.0,
+    "exang": 1.0,
+    "oldpeak": 3.0,
+    "slope": 1.0,
+    "ca": 2.0,
+    "thal": 3.0
+   }
+  },
+  {
+   "id": 103,
+   "probabilitas": 0.2153,
+   "diagnosis": 0,
+   "zona": "Risiko rendah",
+   "faktor": "Thalium: reversible defect, Laki-laki (sex)",
+   "data": {
+    "age": 42.0,
+    "sex": 1.0,
+    "cp": 2.0,
+    "trestbps": 120.0,
+    "chol": 240.0,
+    "fbs": 1.0,
+    "restecg": 1.0,
+    "thalach": 194.0,
+    "exang": 0.0,
+    "oldpeak": 0.8,
+    "slope": 0.0,
+    "ca": 0.0,
+    "thal": 3.0
+   }
+  },
+  {
+   "id": 74,
+   "probabilitas": 0.0857,
+   "diagnosis": 0,
+   "zona": "Risiko rendah",
+   "faktor": "Segmen ST: flat",
+   "data": {
+    "age": 43.0,
+    "sex": 0.0,
+    "cp": 2.0,
+    "trestbps": 122.0,
+    "chol": 213.0,
+    "fbs": 0.0,
+    "restecg": 1.0,
+    "thalach": 165.0,
+    "exang": 0.0,
+    "oldpeak": 0.2,
+    "slope": 1.0,
+    "ca": 0.0,
+    "thal": 2.0
+   }
+  },
+  {
+   "id": 285,
+   "probabilitas": 0.3078,
+   "diagnosis": 1,
+   "zona": "Risiko sedang",
+   "faktor": "Jumlah pembuluh menyempit (ca), Laki-laki (sex)",
+   "data": {
+    "age": 59.0,
+    "sex": 1.0,
+    "cp": 3.0,
+    "trestbps": 134.0,
+    "chol": 204.0,
+    "fbs": 0.0,
+    "restecg": 1.0,
+    "thalach": 162.0,
+    "exang": 0.0,
+    "oldpeak": 0.8,
+    "slope": 2.0,
+    "ca": 2.0,
+    "thal": 2.0
+   }
+  },
+  {
+   "id": 71,
+   "probabilitas": 0.4104,
+   "diagnosis": 0,
+   "zona": "Risiko sedang",
+   "faktor": "Jumlah pembuluh menyempit (ca), Thalium: reversible defect, Laki-laki (sex)",
+   "data": {
+    "age": 51.0,
+    "sex": 1.0,
+    "cp": 2.0,
+    "trestbps": 94.0,
+    "chol": 227.0,
+    "fbs": 0.0,
+    "restecg": 1.0,
+    "thalach": 154.0,
+    "exang": 1.0,
+    "oldpeak": 0.0,
+    "slope": 2.0,
+    "ca": 1.0,
+    "thal": 3.0
+   }
+  },
+  {
+   "id": 21,
+   "probabilitas": 0.108,
+   "diagnosis": 0,
+   "zona": "Risiko rendah",
+   "faktor": "Laki-laki (sex), Angina saat olahraga (exang)",
+   "data": {
+    "age": 44.0,
+    "sex": 1.0,
+    "cp": 2.0,
+    "trestbps": 130.0,
+    "chol": 233.0,
+    "fbs": 0.0,
+    "restecg": 1.0,
+    "thalach": 179.0,
+    "exang": 1.0,
+    "oldpeak": 0.4,
+    "slope": 2.0,
+    "ca": 0.0,
+    "thal": 2.0
+   }
+  },
+  {
+   "id": 190,
+   "probabilitas": 0.9805,
+   "diagnosis": 1,
+   "zona": "Risiko tinggi",
+   "faktor": "Jumlah pembuluh menyempit (ca), Thalium: reversible defect, Nyeri dada: asymptomatic",
+   "data": {
+    "age": 58.0,
+    "sex": 1.0,
+    "cp": 0.0,
+    "trestbps": 128.0,
+    "chol": 216.0,
+    "fbs": 0.0,
+    "restecg": 0.0,
+    "thalach": 131.0,
+    "exang": 1.0,
+    "oldpeak": 2.2,
+    "slope": 1.0,
+    "ca": 3.0,
+    "thal": 3.0
+   }
+  },
+  {
+   "id": 266,
+   "probabilitas": 0.6013,
+   "diagnosis": 1,
+   "zona": "Risiko tinggi",
+   "faktor": "Jumlah pembuluh menyempit (ca), Laki-laki (sex), Detak jantung maksimum rendah",
+   "data": {
+    "age": 49.0,
+    "sex": 1.0,
+    "cp": 2.0,
+    "trestbps": 118.0,
+    "chol": 149.0,
+    "fbs": 0.0,
+    "restecg": 0.0,
+    "thalach": 126.0,
+    "exang": 0.0,
+    "oldpeak": 0.8,
+    "slope": 2.0,
+    "ca": 3.0,
+    "thal": 2.0
+   }
+  },
+  {
+   "id": 291,
+   "probabilitas": 0.9247,
+   "diagnosis": 1,
+   "zona": "Risiko tinggi",
+   "faktor": "Jumlah pembuluh menyempit (ca), Depresi ST besar, Nyeri dada: asymptomatic",
+   "data": {
+    "age": 58.0,
+    "sex": 0.0,
+    "cp": 0.0,
+    "trestbps": 170.0,
+    "chol": 225.0,
+    "fbs": 1.0,
+    "restecg": 0.0,
+    "thalach": 146.0,
+    "exang": 1.0,
+    "oldpeak": 2.8,
+    "slope": 1.0,
+    "ca": 2.0,
+    "thal": 1.0
+   }
+  },
+  {
+   "id": 271,
+   "probabilitas": 0.6011,
+   "diagnosis": 1,
+   "zona": "Risiko tinggi",
+   "faktor": "Detak jantung maksimum rendah, Nyeri dada: asymptomatic, Laki-laki (sex)",
+   "data": {
+    "age": 67.0,
+    "sex": 1.0,
+    "cp": 0.0,
+    "trestbps": 120.0,
+    "chol": 237.0,
+    "fbs": 0.0,
+    "restecg": 1.0,
+    "thalach": 71.0,
+    "exang": 0.0,
+    "oldpeak": 1.0,
+    "slope": 1.0,
+    "ca": 0.0,
+    "thal": 2.0
+   }
+  },
+  {
+   "id": 54,
+   "probabilitas": 0.0568,
+   "diagnosis": 0,
+   "zona": "Risiko rendah",
+   "faktor": "EKG: kemungkinan hipertrofi LV",
+   "data": {
+    "age": 63.0,
+    "sex": 0.0,
+    "cp": 2.0,
+    "trestbps": 135.0,
+    "chol": 252.0,
+    "fbs": 0.0,
+    "restecg": 0.0,
+    "thalach": 172.0,
+    "exang": 0.0,
+    "oldpeak": 0.0,
+    "slope": 2.0,
+    "ca": 0.0,
+    "thal": 2.0
+   }
+  },
+  {
+   "id": 161,
+   "probabilitas": 0.0932,
+   "diagnosis": 0,
+   "zona": "Risiko rendah",
+   "faktor": "Kolesterol tinggi",
+   "data": {
+    "age": 55.0,
+    "sex": 0.0,
+    "cp": 1.0,
+    "trestbps": 132.0,
+    "chol": 342.0,
+    "fbs": 0.0,
+    "restecg": 1.0,
+    "thalach": 166.0,
+    "exang": 0.0,
+    "oldpeak": 1.2,
+    "slope": 2.0,
+    "ca": 0.0,
+    "thal": 2.0
+   }
+  },
+  {
+   "id": 268,
+   "probabilitas": 0.8595,
+   "diagnosis": 1,
+   "zona": "Risiko tinggi",
+   "faktor": "Detak jantung maksimum rendah, Thalium: reversible defect, Nyeri dada: asymptomatic",
+   "data": {
+    "age": 56.0,
+    "sex": 1.0,
+    "cp": 0.0,
+    "trestbps": 130.0,
+    "chol": 283.0,
+    "fbs": 1.0,
+    "restecg": 0.0,
+    "thalach": 103.0,
+    "exang": 1.0,
+    "oldpeak": 1.6,
+    "slope": 0.0,
+    "ca": 0.0,
+    "thal": 3.0
+   }
+  }
+ ],
+ "rentang_fitur": {
+  "age": [
+   29.0,
+   77.0
+  ],
+  "trestbps": [
+   94.0,
+   200.0
+  ],
+  "chol": [
+   126.0,
+   564.0
+  ],
+  "thalach": [
+   71.0,
+   202.0
+  ],
+  "oldpeak": [
+   0.0,
+   6.2
+  ]
+ },
+ "pipeline_lr": {
+  "numerik": {
+   "kolom": [
+    "age",
+    "trestbps",
+    "chol",
+    "thalach",
+    "oldpeak"
+   ],
+   "mean": [
+    54.522821576763484,
+    131.25726141078837,
+    248.87551867219918,
+    149.9253112033195,
+    1.0609958506224066
+   ],
+   "scale": [
+    8.988726106515744,
+    17.551116784522474,
+    53.32590884543423,
+    21.926570743534025,
+    1.164113041872069
+   ]
+  },
+  "nominal": {
+   "kolom": [
+    "cp",
+    "restecg",
+    "slope",
+    "thal"
+   ],
+   "modus": [
+    0.0,
+    1.0,
+    1.0,
+    2.0
+   ],
+   "kategori": [
+    [
+     0.0,
+     1.0,
+     2.0,
+     3.0
+    ],
+    [
+     0.0,
+     1.0,
+     2.0
+    ],
+    [
+     0.0,
+     1.0,
+     2.0
+    ],
+    [
+     1.0,
+     2.0,
+     3.0
+    ]
+   ]
+  },
+  "ordinal": {
+   "kolom": [
+    "ca"
+   ],
+   "modus": [
+    0.0
+   ]
+  },
+  "biner": [
+   "sex",
+   "fbs",
+   "exang"
+  ],
+  "fitur": [
+   "age",
+   "trestbps",
+   "chol",
+   "thalach",
+   "oldpeak",
+   "cp_0.0",
+   "cp_1.0",
+   "cp_2.0",
+   "cp_3.0",
+   "restecg_0.0",
+   "restecg_1.0",
+   "restecg_2.0",
+   "slope_0.0",
+   "slope_1.0",
+   "slope_2.0",
+   "thal_1.0",
+   "thal_2.0",
+   "thal_3.0",
+   "ca",
+   "sex",
+   "fbs",
+   "exang"
+  ],
+  "koefisien": [
+   -0.030694264638991383,
+   0.11486149979696748,
+   0.08188381381601693,
+   -0.29953626405929107,
+   0.37115096930690333,
+   0.5480443069218645,
+   -0.08259862866899259,
+   -0.26777322228878603,
+   -0.19785505450068722,
+   0.123829462574956,
+   -0.13820742586351964,
+   0.014195364751962295,
+   -0.036777594958917546,
+   0.3287342722846061,
+   -0.2921392758622898,
+   0.0149690186163687,
+   -0.5632257350701262,
+   0.548074117917156,
+   0.6925465349769786,
+   0.4806660579543271,
+   0.020971739700543147,
+   0.4442510077065441
+  ],
+  "intercept": -1.1703067221899384
+ }
+}
