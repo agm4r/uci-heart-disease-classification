@@ -18,7 +18,7 @@ Tabel ini diperbarui setiap kali sebuah fase selesai di-merge ke `main`.
 |---|---|---|
 | 1 | Clinical & Data Understanding | Selesai |
 | 2 | Data Preparation | Selesai |
-| 3 | Modeling (SVM, KNN, Logistic Regression) | Belum dikerjakan |
+| 3 | Modeling (SVM, KNN, Logistic Regression) | Selesai |
 | 4 | Model Evaluation & Improvement | Belum dikerjakan |
 | 5 | Clinical Insight, Laporan, dan Slide | Belum dikerjakan |
 
@@ -204,6 +204,18 @@ docs(fase-2): tambah draf bab metodologi preprocessing
 | `preprocessor` | `ColumnTransformer` yang **belum di-fit**: scaling, imputasi, dan One-Hot Encoding. Hasilnya 22 fitur. Pasang di awal `Pipeline` setiap model, jangan di-fit manual |
 | `KOLOM_NUMERIK`, `KOLOM_NOMINAL`, `KOLOM_ORDINAL`, `KOLOM_BINER` | Daftar kolom per kelompok |
 
+### Variabel dari Fase 3 yang bisa langsung dipakai
+
+| Nama | Isi |
+|---|---|
+| `pipelines` | Dictionary tiga `Pipeline` baseline (`"SVM"`, `"KNN"`, `"Logistic Regression"`), belum di-fit |
+| `cv` | `StratifiedKFold(n_splits=5, shuffle=True, random_state=RANDOM_STATE)`. Pakai ulang supaya fold selalu sama |
+| `METRIK`, `LABEL_METRIK` | Lima metrik evaluasi (recall, precision, f1, accuracy, roc_auc) dan label tampilannya |
+| `ringkasan_baseline` | Rata-rata dan standard deviation metrik baseline per model |
+| `NAMA_MODEL`, `WARNA_MODEL` | Urutan dan warna tetap ketiga model. Pakai di semua grafik supaya warna model konsisten |
+
+Catatan: sejak scikit-learn 1.9, `SVC(probability=True)` memunculkan peringatan *deprecated*. Peringatan khusus itu disembunyikan di bagian 3.2. Jangan upgrade scikit-learn ke 1.11 atau lebih baru tanpa mengganti SVM ke `CalibratedClassifierCV`.
+
 ## Checklist per Fase
 
 Checklist ini merangkum panduan dosen dan keputusan kelompok. Kalau ada yang berbeda, PDF panduan tetap menjadi acuan utama.
@@ -227,11 +239,11 @@ Checklist ini merangkum panduan dosen dan keputusan kelompok. Kalau ada yang ber
 - [x] Tunjukkan bukti tidak ada data leakage: fit di `X_train`, transform di `X_test`, lalu bandingkan statistik sebelum dan sesudah scaling
 - [x] Draf laporan: Metodologi bagian Preprocessing & Feature Scaling
 
-### Fase 3: Modeling
+### Fase 3: Modeling (selesai)
 
-- [ ] Tiga `Pipeline` (preprocessor dari Fase 2 + model): SVM (`probability=True`), KNN, Logistic Regression
-- [ ] Latih model baseline dengan parameter default, lalu evaluasi dengan `StratifiedKFold(n_splits=5, shuffle=True, random_state=RANDOM_STATE)` di data latih
-- [ ] Draf laporan: penjelasan ketiga algoritma
+- [x] Tiga `Pipeline` (preprocessor dari Fase 2 + model): SVM (`probability=True`), KNN, Logistic Regression
+- [x] Latih model baseline dengan parameter default, lalu evaluasi dengan `StratifiedKFold(n_splits=5, shuffle=True, random_state=RANDOM_STATE)` di data latih
+- [x] Draf laporan: penjelasan ketiga algoritma
 
 ### Fase 4: Model Evaluation & Improvement
 
