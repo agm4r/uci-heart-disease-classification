@@ -41,7 +41,11 @@ export default function App() {
           </p>
           <p>
             Angka dibaca dari <code>05-output/dashboard-data.json</code> (notebook bagian 5.11). Model: {MODEL_TERPILIH.nama}{" "}
-            <code>{MODEL_TERPILIH.parameter}</code>. Kelompok 6, Machine Learning.
+            <code>{MODEL_TERPILIH.parameter}</code>.
+          </p>
+          <p className="penutup-kelompok">
+            Disusun oleh Kelompok 6, mata kuliah Machine Learning: Wulandari (41524120013), Dio Pratama (41524120002), Agmar Putra (41524120001),
+            dan Dandy Fadhil (41524120011).
           </p>
         </footer>
       </main>

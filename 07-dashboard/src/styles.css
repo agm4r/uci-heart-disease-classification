@@ -434,6 +434,7 @@ svg .titik-model.model-svm { fill: var(--svm); } svg .titik-model.model-knn { fi
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .penutup { font-size: 14px; }
 .penutup p { margin: 0; }
+.penutup .penutup-kelompok { grid-column: 1 / -1; }
 .bab-catatan .tombol-teks { align-self: flex-start; }
 .hasil > div > .label-kecil { margin-bottom: 2px; }
 @media (max-width: 640px) {
